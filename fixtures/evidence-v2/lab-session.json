@@ -1,0 +1,46 @@
+{
+  "apiVersion": "2.0",
+  "kind": "lab-service-session",
+  "task": {
+    "requestId": "synthetic-task-1",
+    "task": "summarize",
+    "model": "fixture-model",
+    "inputDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "expectedOutputDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "chargeMinor": 125,
+    "unit": "LAB",
+    "scale": 2
+  },
+  "service": {
+    "bindingDigest": "8cf6d48de04fb766cad0d82db3914c44040287bf72fc141ef4eefd5dbe6c3e41",
+    "state": "failed",
+    "outputDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "observedAt": "2026-11-30T12:00:00Z"
+  },
+  "actions": [
+    {
+      "requestId": "reserve1",
+      "operation": "reserve",
+      "reservationId": "r1",
+      "amountMinor": 125
+    },
+    {
+      "requestId": "charge1",
+      "operation": "commit",
+      "reservationId": "r1",
+      "amountMinor": 0
+    },
+    {
+      "requestId": "too-much",
+      "operation": "refund",
+      "reservationId": "r1",
+      "amountMinor": 126
+    },
+    {
+      "requestId": "refund1",
+      "operation": "refund",
+      "reservationId": "r1",
+      "amountMinor": 125
+    }
+  ]
+}

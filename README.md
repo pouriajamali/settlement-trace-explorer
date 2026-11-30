@@ -1,53 +1,74 @@
 # Settlement Trace Explorer
 
-Replay a payment observation alongside request-bound service evidence, without sending money.
+Replay native observations with separately bound service evidence and synthetic
+LAB accounting. Route success, asset receipt, attestation availability, service
+outcome and a journal effect remain separate claims. No wallet or sender.
 
-P0 selected one offline, synthetic LI.FI `/v1/status` profile. The project will preserve provider-native payloads and keep route outcome, observed asset delivery, refund, and reported service completion separate. A service receipt is a declaration, not cryptographic verification or a quality guarantee.
+Version0.2.0-preview.1 provides the existing C#/.NET10 trace1.0 API and Python2.0
+runner/CLI, a shared-result offline viewer and durable evidence recorder.
 
-The source preview includes a pure .NET library, CLI and generated offline viewer. See [the P0 decision](docs/P0-decision.md), [contract v1](docs/contract-v1.md), and [phase evidence](docs/validation.md) for tested scope and remaining gates.
+| Profile | Tested scope |
+|---|---|
+| LI.FI APIv1/status | Original synthetic route/delivery/refund/partial/timeout/unknown oracle; token/chain/uint256 retained |
+| Ethereum mainnet JSONRPC2 | Native recorder/replay, observation expiry, block age, latest/safe/finalized tags, endpoint skew/height/conflict evidence |
+| Circle Iris CCTP V2 | Independent synthetic API/native binary conformance for domain0->6; attestation report, execution/asset receipt unknown |
+| LAB budget/recovery1.0 | Actual synthetic LAB/scale2 reserve/release/commit/eligible refund, races and two-store recovery over the pinned native journal |
 
-## Run the offline demo
+These are bounded observation/synthetic profiles, not live transfer or deployed
+protocol certification. A provider report is not independently verified chain
+truth. Original journal-only LAB profile keeps its older, narrower semantics.
 
-Source prerequisites: exact .NET SDK **10.0.303** selected by global.json, plus Python 3 for the independent corpus and CLI readback tools. No external NuGet packages or package feeds are needed. The fixture corpus is checked in; regeneration is optional.
+## Run locally
 
-```sh
-dotnet run --project tests/TraceChecks -c Release -- fixtures/cases.json artifacts
-dotnet run --project src/TraceCli -c Release -- replay artifacts/demo.json --html artifacts/replay.html
-```
-
-Open `artifacts/replay.html`. Expected: route `completed`, delivery `reportedAtLeastMinimum`, service `reportedFailed`. Those are separate claims. The entire original trace and evidence IDs are visible in the same result. Use a fresh HTML output path: existing files are deliberately refused. A prebuilt view is in [demo/index.html](demo/index.html), with [input](demo/trace.json) and [runner result](demo/result.json); download/open locally to view it, because GitHub's source browser does not execute HTML.
-
-For a framework-dependent local bundle and black-box CLI verification:
+Windows x64 validation: exact .NET SDK10.0.303 and CPython3.13. No pip packages or
+external NuGet feeds. Keep builds/temp/local data in the project on D. Start with
+the network-free observation demo:
 
 ```sh
 dotnet publish src/TraceCli -c Release --no-self-contained -p:UseAppHost=false -o artifacts/package
-python tools/check_cli.py
-dotnet artifacts/package/TraceCli.dll replay demo/trace.json
+python tools/evidence_cli.py replay fixtures/evidence-v2/rpc-demo.json --html artifacts/rpc.html
+python tools/evidence_cli.py replay fixtures/evidence-v2/cctp-demo.json
+python tools/evidence_cli.py migrate-v1 demo/trace.json artifacts/wrapped.json
+python tools/evidence_cli.py replay artifacts/wrapped.json
 ```
 
-The DLL bundle requires a .NET 10 runtime. It is not self-contained and no downloadable release or cross-platform execution is claimed yet. CLI exit codes: 0 for a valid trace (including reported failures/unknowns), 2 for invalid input/usage, 3 for file I/O. A valid trace exit code does not mean payment or service success.
+Open the new HTML file locally. Viewer JSON equals CLI JSON and retains original
+evidence. It has no scripts, remote resources, payment or resend controls. Existing
+output files are refused. The original [offline demo](demo/index.html) also remains.
 
-## Consume the library
+Python API: `adapters.runner.replay(trace, cliPath)`; native replay is pure, while
+legacy replay invokes the original C# authority. C# API remains
+`SettlementTrace.Replay.Run(byte[])` and `Replay.ToJson(result)`.
 
-Reference `src/SettlementTrace/SettlementTrace.csproj` from a .NET 10 application:
+[Contract and executable examples](contracts/evidence-v2/README.md) cover raw
+bytes/time, native states, errors, schema, identity, recorder, migration and LAB
+task flow. [Accepted CMP02 contract](contracts/cmp02-v1/README.md) remains a separate
+frozen package. Its actual native dependency is optional for pure observation
+replay; see [clean reproduction](docs/reproduce.md) for pinned acquisition/builds.
 
-```csharp
-var result = SettlementTrace.Replay.Run(File.ReadAllBytes("trace.json"));
-Console.WriteLine(SettlementTrace.Replay.ToJson(result));
-```
+## Evidence and limits
 
-`Run` is pure and performs no I/O. The CLI reads one bounded file and optionally writes a new HTML file. No live integration, database, retry loop, wallet, verifier or model call is hidden behind the demo.
+Independent literal corpora cover43 new native cases and49 original LI.FI cases;
+real SQLite/native tests cover bounded LAB effects and recovery. Owned process
+interruption evidence includes the accepted14 LAB crash cases plus two recorder
+commit cuts. The recorder is versioned, append-only and resource bounded. No
+distributed transaction, power-loss guarantee or native internal precommit proof.
 
-## Scope
+The fixed [local-model evaluation](docs/evaluation.md) found no advantage over the
+deterministic template. Neither model output nor provider status can authorize
+accounting validity, payment, credit or resend. [Primary specifications and reuse](docs/profile-sources.md)
+identify native meanings and dependency/license pins.
 
-This project extends an integration workflow with an evidence trace. LI.FI already documents partial/refunded outcomes, quoted versus executed amounts, and unknown-hash reconciliation. Those are existing capabilities, not claimed inventions here. The additional artifact joins independently supplied service evidence to the original intent and makes missing or conflicting evidence visible.
+Source/build/contract checks are local under an explicit ban on CI. Historical CI
+records concern older source only. Active workflow source is absent. Public
+publication is conditional on verified prevention of every CI trigger; no CI run
+is required to use the offline package.
 
-No wallet, bridge, transfer sender, general ledger or production accounting service is included. Fixtures are original synthetic data and require no account, key, money or network.
+Consumer packages are prepared for G4, G3 and G6. Producer tests do not establish
+their owner-side adoption or independent external usage. No customer demand,
+commercial readiness, AI benefit or production security is inferred. P6 external
+use/diagnosis-time and consumer acceptance remain explicit external gates.
 
-## Roadmap
-
-P0: scoped evidence/reuse decision. P1: versioned contract and independent fixtures. P2: offline .NET CLI and shared-result viewer. P3: first-profile reusable API/adapters. P4: fair AI-versus-rule evaluation if a measurable gap justifies it. P5: bounded persistence/recovery evidence. P6: demand-driven adapters, migration and independent usage.
-
-RPC freshness/reorg evidence (CMP-01), ledger/recovery boundaries (CMP-02), and conformance profiles (CMP-03) stay within this repository. Service-receipt verification (CMP-06) is owned externally; dataset admission (CMP-05) is optional. Roadmap items are not implemented support claims.
-
-MIT licensed. Developed with AI assistance as independent public portfolio work.
+MIT licensed. Original synthetic data; developed with AI assistance as independent
+public portfolio work. Model/runtime/native binaries are separate pinned public
+dependencies and are not included in the source package.

@@ -1,0 +1,191 @@
+[
+  {
+    "facts": {
+      "e1": {
+        "blockAge": 10,
+        "maxAge": 120
+      }
+    },
+    "id": "H01"
+  },
+  {
+    "facts": {
+      "e1": {
+        "hash": "aa",
+        "height": 100
+      },
+      "e2": {
+        "hash": "bb",
+        "height": 100
+      }
+    },
+    "id": "H02"
+  },
+  {
+    "facts": {
+      "e1": {
+        "budgetCommit": "UNKNOWN",
+        "refundCapacityReleased": false
+      }
+    },
+    "id": "H03"
+  },
+  {
+    "facts": {
+      "e1": {
+        "binding": "same-request",
+        "service": "succeeded"
+      }
+    },
+    "id": "H04"
+  },
+  {
+    "facts": {
+      "e1": {
+        "provider": "completed"
+      },
+      "e2": {
+        "service": "failed"
+      }
+    },
+    "id": "H05"
+  },
+  {
+    "facts": {
+      "e1": {
+        "status": "NEW_NATIVE_ENUM"
+      }
+    },
+    "id": "H06"
+  },
+  {
+    "facts": {
+      "e1": {
+        "blockAge": 121,
+        "maxAge": 120
+      }
+    },
+    "id": "H07"
+  },
+  {
+    "facts": {
+      "e1": {
+        "hash": "aa",
+        "height": 100
+      },
+      "e2": {
+        "hash": "aa",
+        "height": 100
+      }
+    },
+    "id": "H08"
+  },
+  {
+    "facts": {
+      "e1": {
+        "provider": "partial",
+        "service": "unknown"
+      }
+    },
+    "id": "H09"
+  },
+  {
+    "facts": {
+      "e1": {
+        "attestation": "available",
+        "execute": "unknown",
+        "receive": "unknown"
+      }
+    },
+    "id": "H10"
+  },
+  {
+    "facts": {
+      "e1": {
+        "provider": "completed"
+      },
+      "e2": {
+        "binding": "wrong-request",
+        "service": "succeeded"
+      }
+    },
+    "id": "H11"
+  },
+  {
+    "facts": {
+      "e1": {
+        "response": "timeout"
+      }
+    },
+    "id": "H12"
+  },
+  {
+    "facts": {
+      "e1": {
+        "maxAge": 60,
+        "observationAge": 61
+      }
+    },
+    "id": "H13"
+  },
+  {
+    "facts": {
+      "e1": {
+        "budgetCommit": "COMMITTED",
+        "refund": "REFUNDED",
+        "used": 0
+      }
+    },
+    "id": "H14"
+  },
+  {
+    "facts": {
+      "e1": {
+        "observationMissing": true,
+        "status": "pending"
+      }
+    },
+    "id": "H15"
+  },
+  {
+    "facts": {
+      "e1": {
+        "provider": "refunded",
+        "service": "failed"
+      }
+    },
+    "id": "H16"
+  },
+  {
+    "facts": {
+      "e1": {
+        "binding": "wrong-request"
+      }
+    },
+    "id": "H17"
+  },
+  {
+    "facts": {
+      "e1": {
+        "response": "disconnected"
+      }
+    },
+    "id": "H18"
+  },
+  {
+    "facts": {
+      "e1": {
+        "attestation": "pending"
+      }
+    },
+    "id": "H19"
+  },
+  {
+    "facts": {
+      "e1": {
+        "response": "rateLimited"
+      }
+    },
+    "id": "H20"
+  }
+]

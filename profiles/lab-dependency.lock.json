@@ -1,0 +1,15 @@
+{
+  "schema": "g2-lab-dependency-lock-v1",
+  "repository": "pouriajamali/financial-reconciliation-ledger",
+  "tag": "v0.1.0-preview.3",
+  "sourceCommit": "36cfa2f042a50b2bffa9680dca09dd1d311fa430",
+  "rid": "win-x64",
+  "runtime": "self-contained net11.0 / 11.0.0; no SDK rebuild",
+  "archive": "financial-reconciliation-ledger-v0.1.0-preview.3-win-x64.zip",
+  "archiveSha256": "91e7bcf8f6b2e3c2480179123623b544837dc356f5719e67677870a2367b668a",
+  "manifestSourceTree": "60eaac84928b4c5e7120eaad63f27442c1fcce83",
+  "signingFingerprint": "SHA256:AgU5bZlJSjUu0KsWMmVEEr+BfXpcMVNroTA33bHcQdU",
+  "executableSha256": "ca658768fb99471f40d4b352de4c8ce2f24d6ba52f6f2ff7d43cd41b1b5bcec7",
+  "assemblySha256": "b040a94864307e5dc5d95566538fd676785ba65ed85d9e0c36585c747e5716da",
+  "trustLimit": "Publisher fingerprint pinned from committed provenance; no independent real-world identity certification. Valid signature does not prove runtime safety or vendor OS support."
+}

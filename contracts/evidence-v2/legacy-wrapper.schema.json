@@ -1,0 +1,23 @@
+{
+  "$id": "https://example.invalid/settlement-trace/legacy-wrapper-v2",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "apiVersion": {
+      "const": "2.0"
+    },
+    "kind": {
+      "const": "legacy-lifi"
+    },
+    "trace": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "apiVersion",
+    "kind",
+    "trace"
+  ],
+  "title": "legacy-wrapper-v2",
+  "type": "object"
+}

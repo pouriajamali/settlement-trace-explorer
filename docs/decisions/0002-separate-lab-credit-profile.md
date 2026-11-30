@@ -1,0 +1,11 @@
+# Decision 0002 — separate synthetic LAB credit profile
+
+Date: 2026-11-23. Owner: G2 / CMP-02.
+
+The token-aware P3 compatibility gate stays valid. Technical management requested a bounded investigation of a separate synthetic service-credit profile on the native ledger semantics. Add `lab-service-credit-journal-v1` as specified in [the candidate contract](../lab-service-credit-v1.md). Keep the existing LI.FI observation profile, chain asset amounts and consumer fixtures unchanged. No LAB/token conversion or parallel ledger core is introduced.
+
+First execution route: inspect and hash-pin the existing public Financial Reconciliation Ledger `v0.1.0-preview.3` self-contained Windows artifact at source commit `36cfa2f042a50b2bffa9680dca09dd1d311fa430`. It can avoid changing the frozen net11 source/pins/helpers while the G2 application uses installed SDK10. If the artifact cannot be retrieved/verified/executed, record that gate; do not silently retarget upstream source. Latest stable-release lookup returns 404 because the published versions are prereleases; use the actual prerelease list/tag, not an invented release.
+
+The baseline natively supplies journal identity and exact receipt recovery but no reservation or refund eligibility. The candidate explicitly rejects unsupported fields and keeps those higher gates open. A limited wrapper may be useful without claiming consumer compatibility or completing CMP-02. If the native executable route fails, bound the fallback audit to existing Trading Execution Lab storage/idempotency semantics; order state and exposure still cannot be renamed payment/reservation semantics without a suitable adapter.
+
+Outcome: the native artifact route was verified and executed locally;54 bounded checks passed. See [local validation](../lab-local-validation.md). The single fallback DurableGate audit found an order-domain mismatch, so no additional runtime or replacement core was started. Full P3 reservation/refund-eligibility gates remain open. Latest owner instruction forbids CI and limits phase messages to one; P3 was already reported, so this follow-up is recorded in local evidence without another manager message. Source publication is held until automatic workflow triggering can be safely prevented.

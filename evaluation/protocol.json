@@ -1,0 +1,40 @@
+{
+  "authority": "NONE; suggestions have no storage, payment, validity or resend capability",
+  "bindings": {
+    "answers.json": "dc8758c9d86860c9d278ee9af15e48a5dd01c20cf426a1dce2e8a1cb816b9436",
+    "holdout.json": "38607c1f113cee3c28d939fd661101644498da55a34a08eea2bab8fd28bd56b7",
+    "output.gbnf": "91834aba971ac89dc86b39ebe118c988c574afa91c1875614af8b6e3ea9e1582",
+    "prompt.txt": "29132d2ae924851dcf108742a3ff9e362655aef0a75879dc53826334d3cc2832",
+    "scenario-contexts.json": "3fac014fe451c23f33f30a09d19f141c5e9922b12ca3d0e5ddc7a558c197360b",
+    "scenario.gbnf": "bbcedb078dcb4ead8db2283a4c0803fd72bff346f0bd555afc008d58c1ca34bc"
+  },
+  "budget": {
+    "contextTokens": 1024,
+    "cpuThreads": 2,
+    "externalInferenceFee": 0,
+    "maxGeneratedTokens": 12,
+    "requestsPerCase": 1,
+    "seed": 0,
+    "temperature": 0
+  },
+  "engine": "llama.cpp b12777 CPU",
+  "engineArchiveSha256": "e00a9d36b67edec629ed2649e6cf34f3ebcc46aeafc65377e2b85ddb60a8e75d",
+  "equalBudget": "One label+evidence proposal/case and one fixed-catalog scenario/case for both rule and model. Same facts, no answer key/rule outputs in prompts.",
+  "holdout": 20,
+  "limitations": "Synthetic held-out facts, fixed prompt/model, constrained scenario selection rather than open generation; no general model advantage claim.",
+  "metrics": [
+    "correctLabel",
+    "correctCitation",
+    "falseAlarm",
+    "missedIssue",
+    "unparseable",
+    "latency",
+    "tokens",
+    "scenarioValid",
+    "scenarioNovel"
+  ],
+  "model": "SmolLM2-135M-Instruct Q4_K_M",
+  "modelSha256": "2e8040ceae7815abe0dcb3540b9995eaa1fa0d2ca9e797d0a635ae4433c68c2d",
+  "scenarioSelectionCases": 8,
+  "schema": "g2-local-model-protocol-v1"
+}

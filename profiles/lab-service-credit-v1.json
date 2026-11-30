@@ -1,0 +1,44 @@
+{
+  "schema": "g2-profile-contract-v1",
+  "profile": "lab-service-credit-journal-v1",
+  "version": "1.0",
+  "status": "limited-local-adapter-verified-full-CMP02-gate-open",
+  "nativeProfile": "synthetic-ledger-v1",
+  "unit": "LAB",
+  "scale": 2,
+  "amountMinor": {
+    "jsonType": "integer-digits-only",
+    "minimum": 1,
+    "maximum": 1000000000000
+  },
+  "requiredAndOnlyIntentFields": [
+    "profile",
+    "version",
+    "bookId",
+    "effectId",
+    "operation",
+    "unit",
+    "scale",
+    "amountMinor"
+  ],
+  "identity": "Native bookId plus exact case-sensitive effectId; changed operation or amount conflicts in native storage.",
+  "charge": "cash debit / clearing credit; two balanced splits",
+  "refund": "clearing debit / cash credit; reverse declaration only",
+  "reservation": "unsupported",
+  "aggregateBudget": "notEnforced",
+  "balanceEligibility": "notChecked",
+  "refundEligibility": "notChecked",
+  "unknown": "Native incomplete/I-O/timeout/missing or invalid response is unknown, never zero effect.",
+  "recovery": "Explicit same saved intent/effectId/native book only; no new ID, payment resend or automatic network retry.",
+  "consumerCompatibility": {
+    "G3": "notVerified",
+    "G6": "notVerified"
+  },
+  "chainAndServiceAxes": "unchanged; no conversion or inference from LAB",
+  "cliExitCodes": {
+    "0": "synthetic journal recorded/replayed",
+    "2": "invalid G2 intent",
+    "4": "known native rejection/conflict",
+    "5": "unknown/incomplete dependency or storage outcome"
+  }
+}

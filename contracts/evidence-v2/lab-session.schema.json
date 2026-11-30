@@ -1,0 +1,130 @@
+{
+  "$id": "https://example.invalid/settlement-trace/lab-session-v2",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "actions": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "amountMinor": {
+            "maximum": 1000000000000,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "operation": {
+            "enum": [
+              "reserve",
+              "release",
+              "commit",
+              "refund"
+            ]
+          },
+          "requestId": {
+            "type": "string"
+          },
+          "reservationId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "requestId",
+          "operation",
+          "reservationId",
+          "amountMinor"
+        ],
+        "type": "object"
+      },
+      "maxItems": 64,
+      "type": "array"
+    },
+    "apiVersion": {
+      "const": "2.0"
+    },
+    "kind": {
+      "const": "lab-service-session"
+    },
+    "service": {
+      "additionalProperties": false,
+      "properties": {
+        "bindingDigest": {
+          "type": "string"
+        },
+        "observedAt": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "outputDigest": {
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "succeeded",
+            "failed",
+            "unknown"
+          ]
+        }
+      },
+      "required": [
+        "bindingDigest",
+        "state",
+        "outputDigest",
+        "observedAt"
+      ],
+      "type": "object"
+    },
+    "task": {
+      "additionalProperties": false,
+      "properties": {
+        "chargeMinor": {
+          "maximum": 1000000000000,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "expectedOutputDigest": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "inputDigest": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "model": {
+          "type": "string"
+        },
+        "requestId": {
+          "type": "string"
+        },
+        "scale": {
+          "const": 2
+        },
+        "task": {
+          "type": "string"
+        },
+        "unit": {
+          "const": "LAB"
+        }
+      },
+      "required": [
+        "requestId",
+        "task",
+        "model",
+        "inputDigest",
+        "expectedOutputDigest",
+        "chargeMinor",
+        "unit",
+        "scale"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "apiVersion",
+    "kind",
+    "task",
+    "service",
+    "actions"
+  ],
+  "title": "lab-session-v2",
+  "type": "object"
+}

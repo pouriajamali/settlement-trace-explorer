@@ -1,0 +1,131 @@
+{
+  "$id": "https://example.invalid/settlement-trace/cctp-v2-observation-v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "apiVersion": {
+      "const": "2.0"
+    },
+    "observations": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "endpoint": {
+            "type": "string"
+          },
+          "httpStatus": {
+            "maximum": 599,
+            "minimum": 100,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "id": {
+            "type": "string"
+          },
+          "observedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "rawBody": {
+            "contentEncoding": "base64",
+            "maxLength": 262144,
+            "type": "string"
+          },
+          "request": {
+            "type": "object"
+          },
+          "startedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "transport": {
+            "enum": [
+              "response",
+              "timeout",
+              "disconnected",
+              "bodyLimit"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "endpoint",
+          "startedAt",
+          "observedAt",
+          "request",
+          "httpStatus",
+          "transport",
+          "rawBody"
+        ],
+        "type": "object"
+      },
+      "maxItems": 64,
+      "type": "array"
+    },
+    "profile": {
+      "const": "circle-iris-cctp-v2-observation-v1"
+    },
+    "query": {
+      "additionalProperties": false,
+      "properties": {
+        "eventNonce": {
+          "type": "string"
+        },
+        "transactionHash": {
+          "pattern": "^0x[0-9a-f]{64}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "transactionHash",
+        "eventNonce"
+      ],
+      "type": "object"
+    },
+    "trust": {
+      "additionalProperties": false,
+      "properties": {
+        "authority": {
+          "const": "circle-iris-report"
+        },
+        "cctpVersion": {
+          "const": 2
+        },
+        "destinationDomain": {
+          "const": 6
+        },
+        "requiredFinality": {
+          "maximum": 4294967295,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "sourceDomain": {
+          "const": 0
+        }
+      },
+      "required": [
+        "authority",
+        "sourceDomain",
+        "destinationDomain",
+        "requiredFinality",
+        "cctpVersion"
+      ],
+      "type": "object"
+    },
+    "version": {
+      "const": "1.0"
+    }
+  },
+  "required": [
+    "apiVersion",
+    "version",
+    "profile",
+    "trust",
+    "query",
+    "observations"
+  ],
+  "title": "cctp-v2-observation-v1",
+  "type": "object"
+}

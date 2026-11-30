@@ -1,0 +1,2301 @@
+{
+  "schema": "g2-independent-native-cases-v1",
+  "cases": [
+    {
+      "id": "rpc-current",
+      "input": {
+        "apiVersion": "2.0",
+        "profile": "ethereum-mainnet-jsonrpc-observation-v1",
+        "version": "1.0",
+        "network": "ethereum-mainnet/1",
+        "sdk": "python-stdlib-jsonrpc/1",
+        "policy": {
+          "maxObservationAgeSeconds": 60,
+          "maxBlockAgeSeconds": 120,
+          "lagBlocks": 3,
+          "maxCompareSkewSeconds": 10
+        },
+        "evaluationAt": "2026-11-30T12:00:00Z",
+        "observations": [
+          {
+            "id": "chain-a",
+            "endpoint": "a",
+            "startedAt": "2026-11-30T12:00:00Z",
+            "observedAt": "2026-11-30T12:00:00Z",
+            "request": {
+              "jsonrpc": "2.0",
+              "id": 1,
+              "method": "eth_chainId",
+              "params": []
+            },
+            "httpStatus": 200,
+            "transport": "response",
+            "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6IjB4MSJ9"
+          },
+          {
+            "id": "block",
+            "endpoint": "a",
+            "startedAt": "2026-11-30T12:00:00Z",
+            "observedAt": "2026-11-30T12:00:00Z",
+            "request": {
+              "jsonrpc": "2.0",
+              "id": 1,
+              "method": "eth_getBlockByNumber",
+              "params": [
+                "latest",
+                false
+              ]
+            },
+            "httpStatus": 200,
+            "transport": "response",
+            "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6eyJudW1iZXIiOiIweDY0IiwiaGFzaCI6IjB4MTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMSIsInBhcmVudEhhc2giOiIweDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAiLCJ0aW1lc3RhbXAiOiIweDZiMGQ2NTQwIiwiZXh0cmFOYXRpdmVGaWVsZCI6InByZXNlcnZlIDxzY3JpcHQ+In19"
+          }
+        ]
+      },
+      "expected": {
+        "status": "observed",
+        "freshness": "current",
+        "expiry": "withinPolicy",
+        "height": 100,
+        "commitment": "providerReported:latest"
+      }
+    },
+    {
+      "id": "rpc-observation-expired",
+      "input": {
+        "apiVersion": "2.0",
+        "profile": "ethereum-mainnet-jsonrpc-observation-v1",
+        "version": "1.0",
+        "network": "ethereum-mainnet/1",
+        "sdk": "python-stdlib-jsonrpc/1",
+        "policy": {
+          "maxObservationAgeSeconds": 60,
+          "maxBlockAgeSeconds": 120,
+          "lagBlocks": 3,
+          "maxCompareSkewSeconds": 10
+        },
+        "evaluationAt": "2026-11-30T12:02:00Z",
+        "observations": [
+          {
+            "id": "chain-a",
+            "endpoint": "a",
+            "startedAt": "2026-11-30T12:00:00Z",
+            "observedAt": "2026-11-30T12:00:00Z",
+            "request": {
+              "jsonrpc": "2.0",
+              "id": 1,
+              "method": "eth_chainId",
+              "params": []
+            },
+            "httpStatus": 200,
+            "transport": "response",
+            "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6IjB4MSJ9"
+          },
+          {
+            "id": "block",
+            "endpoint": "a",
+            "startedAt": "2026-11-30T12:00:00Z",
+            "observedAt": "2026-11-30T12:00:00Z",
+            "request": {
+              "jsonrpc": "2.0",
+              "id": 1,
+              "method": "eth_getBlockByNumber",
+              "params": [
+                "latest",
+                false
+              ]
+            },
+            "httpStatus": 200,
+            "transport": "response",
+            "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6eyJudW1iZXIiOiIweDY0IiwiaGFzaCI6IjB4MTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMSIsInBhcmVudEhhc2giOiIweDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAiLCJ0aW1lc3RhbXAiOiIweDZiMGQ2NTQwIiwiZXh0cmFOYXRpdmVGaWVsZCI6InByZXNlcnZlIDxzY3JpcHQ+In19"
+          }
+        ]
+      },
+      "expected": {
+        "expiry": "expiredObservation",
+        "freshness": "current"
+      }
+    },
+    {
+      "id": "rpc-old-block",
+      "input": {
+        "apiVersion": "2.0",
+        "profile": "ethereum-mainnet-jsonrpc-observation-v1",
+        "version": "1.0",
+        "network": "ethereum-mainnet/1",
+        "sdk": "python-stdlib-jsonrpc/1",
+        "policy": {
+          "maxObservationAgeSeconds": 60,
+          "maxBlockAgeSeconds": 120,
+          "lagBlocks": 3,
+          "maxCompareSkewSeconds": 10
+        },
+        "evaluationAt": "2026-11-30T12:00:00Z",
+        "observations": [
+          {
+            "id": "chain-a",
+            "endpoint": "a",
+            "startedAt": "2026-11-30T12:00:00Z",
+            "observedAt": "2026-11-30T12:00:00Z",
+            "request": {
+              "jsonrpc": "2.0",
+              "id": 1,
+              "method": "eth_chainId",
+              "params": []
+            },
+            "httpStatus": 200,
+            "transport": "response",
+            "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6IjB4MSJ9"
+          },
+          {
+            "id": "block",
+            "endpoint": "a",
+            "startedAt": "2026-11-30T12:00:00Z",
+            "observedAt": "2026-11-30T12:00:00Z",
+            "request": {
+              "jsonrpc": "2.0",
+              "id": 1,
+              "method": "eth_getBlockByNumber",
+              "params": [
+                "latest",
+                false
+              ]
+            },
+            "httpStatus": 200,
+            "transport": "response",
+            "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6eyJudW1iZXIiOiIweDY0IiwiaGFzaCI6IjB4MTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMSIsInBhcmVudEhhc2giOiIweDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAiLCJ0aW1lc3RhbXAiOiIweDZiMGQ2NGM3IiwiZXh0cmFOYXRpdmVGaWVsZCI6InByZXNlcnZlIDxzY3JpcHQ+In19"
+          }
+        ]
+      },
+      "expected": {
+        "freshness": "staleBlock",
+        "status": "observed"
+      }
+    },
+    {
+      "id": "rpc-safe",
+      "input": {
+        "apiVersion": "2.0",
+        "profile": "ethereum-mainnet-jsonrpc-observation-v1",
+        "version": "1.0",
+        "network": "ethereum-mainnet/1",
+        "sdk": "python-stdlib-jsonrpc/1",
+        "policy": {
+          "maxObservationAgeSeconds": 60,
+          "maxBlockAgeSeconds": 120,
+          "lagBlocks": 3,
+          "maxCompareSkewSeconds": 10
+        },
+        "evaluationAt": "2026-11-30T12:00:00Z",
+        "observations": [
+          {
+            "id": "chain-a",
+            "endpoint": "a",
+            "startedAt": "2026-11-30T12:00:00Z",
+            "observedAt": "2026-11-30T12:00:00Z",
+            "request": {
+              "jsonrpc": "2.0",
+              "id": 1,
+              "method": "eth_chainId",
+              "params": []
+            },
+            "httpStatus": 200,
+            "transport": "response",
+            "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6IjB4MSJ9"
+          },
+          {
+            "id": "block",
+            "endpoint": "a",
+            "startedAt": "2026-11-30T12:00:00Z",
+            "observedAt": "2026-11-30T12:00:00Z",
+            "request": {
+              "jsonrpc": "2.0",
+              "id": 1,
+              "method": "eth_getBlockByNumber",
+              "params": [
+                "safe",
+                false
+              ]
+            },
+            "httpStatus": 200,
+            "transport": "response",
+            "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6eyJudW1iZXIiOiIweDY0IiwiaGFzaCI6IjB4MTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMSIsInBhcmVudEhhc2giOiIweDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAiLCJ0aW1lc3RhbXAiOiIweDZiMGQ2NTQwIiwiZXh0cmFOYXRpdmVGaWVsZCI6InByZXNlcnZlIDxzY3JpcHQ+In19"
+          }
+        ]
+      },
+      "expected": {
+        "commitment": "providerReported:safe",
+        "status": "observed"
+      }
+    },
+    {
+      "id": "rpc-finalized",
+      "input": {
+        "apiVersion": "2.0",
+        "profile": "ethereum-mainnet-jsonrpc-observation-v1",
+        "version": "1.0",
+        "network": "ethereum-mainnet/1",
+        "sdk": "python-stdlib-jsonrpc/1",
+        "policy": {
+          "maxObservationAgeSeconds": 60,
+          "maxBlockAgeSeconds": 120,
+          "lagBlocks": 3,
+          "maxCompareSkewSeconds": 10
+        },
+        "evaluationAt": "2026-11-30T12:00:00Z",
+        "observations": [
+          {
+            "id": "chain-a",
+            "endpoint": "a",
+            "startedAt": "2026-11-30T12:00:00Z",
+            "observedAt": "2026-11-30T12:00:00Z",
+            "request": {
+              "jsonrpc": "2.0",
+              "id": 1,
+              "method": "eth_chainId",
+              "params": []
+            },
+            "httpStatus": 200,
+            "transport": "response",
+            "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6IjB4MSJ9"
+          },
+          {
+            "id": "block",
+            "endpoint": "a",
+            "startedAt": "2026-11-30T12:00:00Z",
+            "observedAt": "2026-11-30T12:00:00Z",
+            "request": {
+              "jsonrpc": "2.0",
+              "id": 1,
+              "method": "eth_getBlockByNumber",
+              "params": [
+                "finalized",
+                false
+              ]
+            },
+            "httpStatus": 200,
+            "transport": "response",
+            "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6eyJudW1iZXIiOiIweDY0IiwiaGFzaCI6IjB4MTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMSIsInBhcmVudEhhc2giOiIweDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAiLCJ0aW1lc3RhbXAiOiIweDZiMGQ2NTQwIiwiZXh0cmFOYXRpdmVGaWVsZCI6InByZXNlcnZlIDxzY3JpcHQ+In19"
+          }
+        ]
+      },
+      "expected": {
+        "commitment": "providerReported:finalized",
+        "status": "observed"
+      }
+    },
+    {
+      "id": "rpc-null",
+      "input": {
+        "apiVersion": "2.0",
+        "profile": "ethereum-mainnet-jsonrpc-observation-v1",
+        "version": "1.0",
+        "network": "ethereum-mainnet/1",
+        "sdk": "python-stdlib-jsonrpc/1",
+        "policy": {
+          "maxObservationAgeSeconds": 60,
+          "maxBlockAgeSeconds": 120,
+          "lagBlocks": 3,
+          "maxCompareSkewSeconds": 10
+        },
+        "evaluationAt": "2026-11-30T12:00:00Z",
+        "observations": [
+          {
+            "id": "chain-a",
+            "endpoint": "a",
+            "startedAt": "2026-11-30T12:00:00Z",
+            "observedAt": "2026-11-30T12:00:00Z",
+            "request": {
+              "jsonrpc": "2.0",
+              "id": 1,
+              "method": "eth_chainId",
+              "params": []
+            },
+            "httpStatus": 200,
+            "transport": "response",
+            "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6IjB4MSJ9"
+          },
+          {
+            "id": "block",
+            "endpoint": "a",
+            "startedAt": "2026-11-30T12:00:00Z",
+            "observedAt": "2026-11-30T12:00:00Z",
+            "request": {
+              "jsonrpc": "2.0",
+              "id": 1,
+              "method": "eth_getBlockByNumber",
+              "params": [
+                "latest",
+                false
+              ]
+            },
+            "httpStatus": 200,
+            "transport": "response",
+            "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6bnVsbH0="
+          }
+        ]
+      },
+      "expected": {
+        "status": "missing",
+        "height": null
+      }
+    },
+    {
+      "id": "rpc-429",
+      "input": {
+        "apiVersion": "2.0",
+        "profile": "ethereum-mainnet-jsonrpc-observation-v1",
+        "version": "1.0",
+        "network": "ethereum-mainnet/1",
+        "sdk": "python-stdlib-jsonrpc/1",
+        "policy": {
+          "maxObservationAgeSeconds": 60,
+          "maxBlockAgeSeconds": 120,
+          "lagBlocks": 3,
+          "maxCompareSkewSeconds": 10
+        },
+        "evaluationAt": "2026-11-30T12:00:00Z",
+        "observations": [
+          {
+            "id": "chain-a",
+            "endpoint": "a",
+            "startedAt": "2026-11-30T12:00:00Z",
+            "observedAt": "2026-11-30T12:00:00Z",
+            "request": {
+              "jsonrpc": "2.0",
+              "id": 1,
+              "method": "eth_chainId",
+              "params": []
+            },
+            "httpStatus": 200,
+            "transport": "response",
+            "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6IjB4MSJ9"
+          },
+          {
+            "id": "block",
+            "endpoint": "a",
+            "startedAt": "2026-11-30T12:00:00Z",
+            "observedAt": "2026-11-30T12:00:00Z",
+            "request": {
+              "jsonrpc": "2.0",
+              "id": 1,
+              "method": "eth_getBlockByNumber",
+              "params": [
+                "latest",
+                false
+              ]
+            },
+            "httpStatus": 429,
+            "transport": "response",
+            "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6eyJudW1iZXIiOiIweDY0IiwiaGFzaCI6IjB4MTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMSIsInBhcmVudEhhc2giOiIweDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAiLCJ0aW1lc3RhbXAiOiIweDZiMGQ2NTQwIiwiZXh0cmFOYXRpdmVGaWVsZCI6InByZXNlcnZlIDxzY3JpcHQ+In19"
+          }
+        ]
+      },
+      "expected": {
+        "status": "rateLimited",
+        "height": null
+      }
+    },
+    {
+      "id": "rpc-error",
+      "input": {
+        "apiVersion": "2.0",
+        "profile": "ethereum-mainnet-jsonrpc-observation-v1",
+        "version": "1.0",
+        "network": "ethereum-mainnet/1",
+        "sdk": "python-stdlib-jsonrpc/1",
+        "policy": {
+          "maxObservationAgeSeconds": 60,
+          "maxBlockAgeSeconds": 120,
+          "lagBlocks": 3,
+          "maxCompareSkewSeconds": 10
+        },
+        "evaluationAt": "2026-11-30T12:00:00Z",
+        "observations": [
+          {
+            "id": "chain-a",
+            "endpoint": "a",
+            "startedAt": "2026-11-30T12:00:00Z",
+            "observedAt": "2026-11-30T12:00:00Z",
+            "request": {
+              "jsonrpc": "2.0",
+              "id": 1,
+              "method": "eth_chainId",
+              "params": []
+            },
+            "httpStatus": 200,
+            "transport": "response",
+            "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6IjB4MSJ9"
+          },
+          {
+            "id": "block",
+            "endpoint": "a",
+            "startedAt": "2026-11-30T12:00:00Z",
+            "observedAt": "2026-11-30T12:00:00Z",
+            "request": {
+              "jsonrpc": "2.0",
+              "id": 1,
+              "method": "eth_getBlockByNumber",
+              "params": [
+                "latest",
+                false
+              ]
+            },
+            "httpStatus": 200,
+            "transport": "response",
+            "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsImVycm9yIjp7ImNvZGUiOi0zMjAwMCwibWVzc2FnZSI6InVua25vd24ifX0="
+          }
+        ]
+      },
+      "expected": {
+        "status": "rpcError"
+      }
+    },
+    {
+      "id": "rpc-truncated",
+      "input": {
+        "apiVersion": "2.0",
+        "profile": "ethereum-mainnet-jsonrpc-observation-v1",
+        "version": "1.0",
+        "network": "ethereum-mainnet/1",
+        "sdk": "python-stdlib-jsonrpc/1",
+        "policy": {
+          "maxObservationAgeSeconds": 60,
+          "maxBlockAgeSeconds": 120,
+          "lagBlocks": 3,
+          "maxCompareSkewSeconds": 10
+        },
+        "evaluationAt": "2026-11-30T12:00:00Z",
+        "observations": [
+          {
+            "id": "chain-a",
+            "endpoint": "a",
+            "startedAt": "2026-11-30T12:00:00Z",
+            "observedAt": "2026-11-30T12:00:00Z",
+            "request": {
+              "jsonrpc": "2.0",
+              "id": 1,
+              "method": "eth_chainId",
+              "params": []
+            },
+            "httpStatus": 200,
+            "transport": "response",
+            "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6IjB4MSJ9"
+          },
+          {
+            "id": "block",
+            "endpoint": "a",
+            "startedAt": "2026-11-30T12:00:00Z",
+            "observedAt": "2026-11-30T12:00:00Z",
+            "request": {
+              "jsonrpc": "2.0",
+              "id": 1,
+              "method": "eth_getBlockByNumber",
+              "params": [
+                "latest",
+                false
+              ]
+            },
+            "httpStatus": 200,
+            "transport": "response",
+            "rawBody": "eyJyZXN1bHQiOg=="
+          }
+        ]
+      },
+      "expected": {
+        "status": "malformed"
+      }
+    },
+    {
+      "id": "rpc-wrong-response-id",
+      "input": {
+        "apiVersion": "2.0",
+        "profile": "ethereum-mainnet-jsonrpc-observation-v1",
+        "version": "1.0",
+        "network": "ethereum-mainnet/1",
+        "sdk": "python-stdlib-jsonrpc/1",
+        "policy": {
+          "maxObservationAgeSeconds": 60,
+          "maxBlockAgeSeconds": 120,
+          "lagBlocks": 3,
+          "maxCompareSkewSeconds": 10
+        },
+        "evaluationAt": "2026-11-30T12:00:00Z",
+        "observations": [
+          {
+            "id": "chain-a",
+            "endpoint": "a",
+            "startedAt": "2026-11-30T12:00:00Z",
+            "observedAt": "2026-11-30T12:00:00Z",
+            "request": {
+              "jsonrpc": "2.0",
+              "id": 1,
+              "method": "eth_chainId",
+              "params": []
+            },
+            "httpStatus": 200,
+            "transport": "response",
+            "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6IjB4MSJ9"
+          },
+          {
+            "id": "block",
+            "endpoint": "a",
+            "startedAt": "2026-11-30T12:00:00Z",
+            "observedAt": "2026-11-30T12:00:00Z",
+            "request": {
+              "jsonrpc": "2.0",
+              "id": 1,
+              "method": "eth_getBlockByNumber",
+              "params": [
+                "latest",
+                false
+              ]
+            },
+            "httpStatus": 200,
+            "transport": "response",
+            "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjk5LCJyZXN1bHQiOnsibnVtYmVyIjoiMHg2NCIsImhhc2giOiIweDExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTEiLCJwYXJlbnRIYXNoIjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIiwidGltZXN0YW1wIjoiMHg2YjBkNjU0MCIsImV4dHJhTmF0aXZlRmllbGQiOiJwcmVzZXJ2ZSA8c2NyaXB0PiJ9fQ=="
+          }
+        ]
+      },
+      "expected": {
+        "status": "responseMismatch"
+      }
+    },
+    {
+      "id": "rpc-wrong-chain",
+      "input": {
+        "apiVersion": "2.0",
+        "profile": "ethereum-mainnet-jsonrpc-observation-v1",
+        "version": "1.0",
+        "network": "ethereum-mainnet/1",
+        "sdk": "python-stdlib-jsonrpc/1",
+        "policy": {
+          "maxObservationAgeSeconds": 60,
+          "maxBlockAgeSeconds": 120,
+          "lagBlocks": 3,
+          "maxCompareSkewSeconds": 10
+        },
+        "evaluationAt": "2026-11-30T12:00:00Z",
+        "observations": [
+          {
+            "id": "chain-a",
+            "endpoint": "a",
+            "startedAt": "2026-11-30T12:00:00Z",
+            "observedAt": "2026-11-30T12:00:00Z",
+            "request": {
+              "jsonrpc": "2.0",
+              "id": 1,
+              "method": "eth_chainId",
+              "params": []
+            },
+            "httpStatus": 200,
+            "transport": "response",
+            "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6IjB4MiJ9"
+          },
+          {
+            "id": "block",
+            "endpoint": "a",
+            "startedAt": "2026-11-30T12:00:00Z",
+            "observedAt": "2026-11-30T12:00:00Z",
+            "request": {
+              "jsonrpc": "2.0",
+              "id": 1,
+              "method": "eth_getBlockByNumber",
+              "params": [
+                "latest",
+                false
+              ]
+            },
+            "httpStatus": 200,
+            "transport": "response",
+            "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6eyJudW1iZXIiOiIweDY0IiwiaGFzaCI6IjB4MTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMSIsInBhcmVudEhhc2giOiIweDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAiLCJ0aW1lc3RhbXAiOiIweDZiMGQ2NTQwIiwiZXh0cmFOYXRpdmVGaWVsZCI6InByZXNlcnZlIDxzY3JpcHQ+In19"
+          }
+        ]
+      },
+      "expected": {
+        "status": "chainUnbound",
+        "chainBinding": "mismatch",
+        "commitment": "unknown"
+      }
+    },
+    {
+      "id": "rpc-missing-chain",
+      "input": {
+        "apiVersion": "2.0",
+        "profile": "ethereum-mainnet-jsonrpc-observation-v1",
+        "version": "1.0",
+        "network": "ethereum-mainnet/1",
+        "sdk": "python-stdlib-jsonrpc/1",
+        "policy": {
+          "maxObservationAgeSeconds": 60,
+          "maxBlockAgeSeconds": 120,
+          "lagBlocks": 3,
+          "maxCompareSkewSeconds": 10
+        },
+        "evaluationAt": "2026-11-30T12:00:00Z",
+        "observations": [
+          {
+            "id": "block",
+            "endpoint": "a",
+            "startedAt": "2026-11-30T12:00:00Z",
+            "observedAt": "2026-11-30T12:00:00Z",
+            "request": {
+              "jsonrpc": "2.0",
+              "id": 1,
+              "method": "eth_getBlockByNumber",
+              "params": [
+                "latest",
+                false
+              ]
+            },
+            "httpStatus": 200,
+            "transport": "response",
+            "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6eyJudW1iZXIiOiIweDY0IiwiaGFzaCI6IjB4MTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMSIsInBhcmVudEhhc2giOiIweDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAiLCJ0aW1lc3RhbXAiOiIweDZiMGQ2NTQwIiwiZXh0cmFOYXRpdmVGaWVsZCI6InByZXNlcnZlIDxzY3JpcHQ+In19"
+          }
+        ]
+      },
+      "expected": {
+        "status": "chainUnbound",
+        "height": 100
+      }
+    },
+    {
+      "id": "rpc-future-block",
+      "input": {
+        "apiVersion": "2.0",
+        "profile": "ethereum-mainnet-jsonrpc-observation-v1",
+        "version": "1.0",
+        "network": "ethereum-mainnet/1",
+        "sdk": "python-stdlib-jsonrpc/1",
+        "policy": {
+          "maxObservationAgeSeconds": 60,
+          "maxBlockAgeSeconds": 120,
+          "lagBlocks": 3,
+          "maxCompareSkewSeconds": 10
+        },
+        "evaluationAt": "2026-11-30T12:00:00Z",
+        "observations": [
+          {
+            "id": "chain-a",
+            "endpoint": "a",
+            "startedAt": "2026-11-30T12:00:00Z",
+            "observedAt": "2026-11-30T12:00:00Z",
+            "request": {
+              "jsonrpc": "2.0",
+              "id": 1,
+              "method": "eth_chainId",
+              "params": []
+            },
+            "httpStatus": 200,
+            "transport": "response",
+            "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6IjB4MSJ9"
+          },
+          {
+            "id": "block",
+            "endpoint": "a",
+            "startedAt": "2026-11-30T12:00:00Z",
+            "observedAt": "2026-11-30T12:00:00Z",
+            "request": {
+              "jsonrpc": "2.0",
+              "id": 1,
+              "method": "eth_getBlockByNumber",
+              "params": [
+                "latest",
+                false
+              ]
+            },
+            "httpStatus": 200,
+            "transport": "response",
+            "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6eyJudW1iZXIiOiIweDY0IiwiaGFzaCI6IjB4MTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMSIsInBhcmVudEhhc2giOiIweDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAiLCJ0aW1lc3RhbXAiOiIweDZiMGQ2NTQxIiwiZXh0cmFOYXRpdmVGaWVsZCI6InByZXNlcnZlIDxzY3JpcHQ+In19"
+          }
+        ]
+      },
+      "expected": {
+        "status": "clockUnknown",
+        "height": null
+      }
+    },
+    {
+      "id": "rpc-timeout",
+      "input": {
+        "apiVersion": "2.0",
+        "profile": "ethereum-mainnet-jsonrpc-observation-v1",
+        "version": "1.0",
+        "network": "ethereum-mainnet/1",
+        "sdk": "python-stdlib-jsonrpc/1",
+        "policy": {
+          "maxObservationAgeSeconds": 60,
+          "maxBlockAgeSeconds": 120,
+          "lagBlocks": 3,
+          "maxCompareSkewSeconds": 10
+        },
+        "evaluationAt": "2026-11-30T12:00:00Z",
+        "observations": [
+          {
+            "id": "chain-a",
+            "endpoint": "a",
+            "startedAt": "2026-11-30T12:00:00Z",
+            "observedAt": "2026-11-30T12:00:00Z",
+            "request": {
+              "jsonrpc": "2.0",
+              "id": 1,
+              "method": "eth_chainId",
+              "params": []
+            },
+            "httpStatus": 200,
+            "transport": "response",
+            "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6IjB4MSJ9"
+          },
+          {
+            "id": "block",
+            "endpoint": "a",
+            "startedAt": "2026-11-30T12:00:00Z",
+            "observedAt": "2026-11-30T12:00:00Z",
+            "request": {
+              "jsonrpc": "2.0",
+              "id": 1,
+              "method": "eth_getBlockByNumber",
+              "params": [
+                "latest",
+                false
+              ]
+            },
+            "httpStatus": 200,
+            "transport": "timeout",
+            "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6eyJudW1iZXIiOiIweDY0IiwiaGFzaCI6IjB4MTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMSIsInBhcmVudEhhc2giOiIweDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAiLCJ0aW1lc3RhbXAiOiIweDZiMGQ2NTQwIiwiZXh0cmFOYXRpdmVGaWVsZCI6InByZXNlcnZlIDxzY3JpcHQ+In19"
+          }
+        ]
+      },
+      "expected": {
+        "status": "timeout",
+        "height": null
+      }
+    },
+    {
+      "id": "rpc-disconnected",
+      "input": {
+        "apiVersion": "2.0",
+        "profile": "ethereum-mainnet-jsonrpc-observation-v1",
+        "version": "1.0",
+        "network": "ethereum-mainnet/1",
+        "sdk": "python-stdlib-jsonrpc/1",
+        "policy": {
+          "maxObservationAgeSeconds": 60,
+          "maxBlockAgeSeconds": 120,
+          "lagBlocks": 3,
+          "maxCompareSkewSeconds": 10
+        },
+        "evaluationAt": "2026-11-30T12:00:00Z",
+        "observations": [
+          {
+            "id": "chain-a",
+            "endpoint": "a",
+            "startedAt": "2026-11-30T12:00:00Z",
+            "observedAt": "2026-11-30T12:00:00Z",
+            "request": {
+              "jsonrpc": "2.0",
+              "id": 1,
+              "method": "eth_chainId",
+              "params": []
+            },
+            "httpStatus": 200,
+            "transport": "response",
+            "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6IjB4MSJ9"
+          },
+          {
+            "id": "block",
+            "endpoint": "a",
+            "startedAt": "2026-11-30T12:00:00Z",
+            "observedAt": "2026-11-30T12:00:00Z",
+            "request": {
+              "jsonrpc": "2.0",
+              "id": 1,
+              "method": "eth_getBlockByNumber",
+              "params": [
+                "latest",
+                false
+              ]
+            },
+            "httpStatus": 200,
+            "transport": "disconnected",
+            "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6eyJudW1iZXIiOiIweDY0IiwiaGFzaCI6IjB4MTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMSIsInBhcmVudEhhc2giOiIweDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAiLCJ0aW1lc3RhbXAiOiIweDZiMGQ2NTQwIiwiZXh0cmFOYXRpdmVGaWVsZCI6InByZXNlcnZlIDxzY3JpcHQ+In19"
+          }
+        ]
+      },
+      "expected": {
+        "status": "disconnected",
+        "height": null
+      }
+    },
+    {
+      "id": "rpc-bodyLimit",
+      "input": {
+        "apiVersion": "2.0",
+        "profile": "ethereum-mainnet-jsonrpc-observation-v1",
+        "version": "1.0",
+        "network": "ethereum-mainnet/1",
+        "sdk": "python-stdlib-jsonrpc/1",
+        "policy": {
+          "maxObservationAgeSeconds": 60,
+          "maxBlockAgeSeconds": 120,
+          "lagBlocks": 3,
+          "maxCompareSkewSeconds": 10
+        },
+        "evaluationAt": "2026-11-30T12:00:00Z",
+        "observations": [
+          {
+            "id": "chain-a",
+            "endpoint": "a",
+            "startedAt": "2026-11-30T12:00:00Z",
+            "observedAt": "2026-11-30T12:00:00Z",
+            "request": {
+              "jsonrpc": "2.0",
+              "id": 1,
+              "method": "eth_chainId",
+              "params": []
+            },
+            "httpStatus": 200,
+            "transport": "response",
+            "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6IjB4MSJ9"
+          },
+          {
+            "id": "block",
+            "endpoint": "a",
+            "startedAt": "2026-11-30T12:00:00Z",
+            "observedAt": "2026-11-30T12:00:00Z",
+            "request": {
+              "jsonrpc": "2.0",
+              "id": 1,
+              "method": "eth_getBlockByNumber",
+              "params": [
+                "latest",
+                false
+              ]
+            },
+            "httpStatus": 200,
+            "transport": "bodyLimit",
+            "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6eyJudW1iZXIiOiIweDY0IiwiaGFzaCI6IjB4MTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMSIsInBhcmVudEhhc2giOiIweDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAiLCJ0aW1lc3RhbXAiOiIweDZiMGQ2NTQwIiwiZXh0cmFOYXRpdmVGaWVsZCI6InByZXNlcnZlIDxzY3JpcHQ+In19"
+          }
+        ]
+      },
+      "expected": {
+        "status": "bodyLimit",
+        "height": null
+      }
+    },
+    {
+      "id": "rpc-same-height-change",
+      "input": {
+        "apiVersion": "2.0",
+        "profile": "ethereum-mainnet-jsonrpc-observation-v1",
+        "version": "1.0",
+        "network": "ethereum-mainnet/1",
+        "sdk": "python-stdlib-jsonrpc/1",
+        "policy": {
+          "maxObservationAgeSeconds": 60,
+          "maxBlockAgeSeconds": 120,
+          "lagBlocks": 3,
+          "maxCompareSkewSeconds": 10
+        },
+        "evaluationAt": "2026-11-30T12:00:00Z",
+        "observations": [
+          {
+            "id": "chain-a",
+            "endpoint": "a",
+            "startedAt": "2026-11-30T12:00:00Z",
+            "observedAt": "2026-11-30T12:00:00Z",
+            "request": {
+              "jsonrpc": "2.0",
+              "id": 1,
+              "method": "eth_chainId",
+              "params": []
+            },
+            "httpStatus": 200,
+            "transport": "response",
+            "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6IjB4MSJ9"
+          },
+          {
+            "id": "old",
+            "endpoint": "a",
+            "startedAt": "2026-11-30T12:00:00Z",
+            "observedAt": "2026-11-30T12:00:00Z",
+            "request": {
+              "jsonrpc": "2.0",
+              "id": 1,
+              "method": "eth_getBlockByNumber",
+              "params": [
+                "latest",
+                false
+              ]
+            },
+            "httpStatus": 200,
+            "transport": "response",
+            "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6eyJudW1iZXIiOiIweDY0IiwiaGFzaCI6IjB4MTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMSIsInBhcmVudEhhc2giOiIweDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAiLCJ0aW1lc3RhbXAiOiIweDZiMGQ2NTQwIiwiZXh0cmFOYXRpdmVGaWVsZCI6InByZXNlcnZlIDxzY3JpcHQ+In19"
+          },
+          {
+            "id": "new",
+            "endpoint": "a",
+            "startedAt": "2026-11-30T12:00:00Z",
+            "observedAt": "2026-11-30T12:00:00Z",
+            "request": {
+              "jsonrpc": "2.0",
+              "id": 1,
+              "method": "eth_getBlockByNumber",
+              "params": [
+                "latest",
+                false
+              ]
+            },
+            "httpStatus": 200,
+            "transport": "response",
+            "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6eyJudW1iZXIiOiIweDY0IiwiaGFzaCI6IjB4MjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMiIsInBhcmVudEhhc2giOiIweDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAiLCJ0aW1lc3RhbXAiOiIweDZiMGQ2NTQwIiwiZXh0cmFOYXRpdmVGaWVsZCI6InByZXNlcnZlIDxzY3JpcHQ+In19"
+          }
+        ]
+      },
+      "expected": {
+        "reorg": "sameHeightHashChanged"
+      }
+    },
+    {
+      "id": "rpc-regression",
+      "input": {
+        "apiVersion": "2.0",
+        "profile": "ethereum-mainnet-jsonrpc-observation-v1",
+        "version": "1.0",
+        "network": "ethereum-mainnet/1",
+        "sdk": "python-stdlib-jsonrpc/1",
+        "policy": {
+          "maxObservationAgeSeconds": 60,
+          "maxBlockAgeSeconds": 120,
+          "lagBlocks": 3,
+          "maxCompareSkewSeconds": 10
+        },
+        "evaluationAt": "2026-11-30T12:00:00Z",
+        "observations": [
+          {
+            "id": "chain-a",
+            "endpoint": "a",
+            "startedAt": "2026-11-30T12:00:00Z",
+            "observedAt": "2026-11-30T12:00:00Z",
+            "request": {
+              "jsonrpc": "2.0",
+              "id": 1,
+              "method": "eth_chainId",
+              "params": []
+            },
+            "httpStatus": 200,
+            "transport": "response",
+            "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6IjB4MSJ9"
+          },
+          {
+            "id": "old",
+            "endpoint": "a",
+            "startedAt": "2026-11-30T12:00:00Z",
+            "observedAt": "2026-11-30T12:00:00Z",
+            "request": {
+              "jsonrpc": "2.0",
+              "id": 1,
+              "method": "eth_getBlockByNumber",
+              "params": [
+                "latest",
+                false
+              ]
+            },
+            "httpStatus": 200,
+            "transport": "response",
+            "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6eyJudW1iZXIiOiIweDY0IiwiaGFzaCI6IjB4MTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMSIsInBhcmVudEhhc2giOiIweDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAiLCJ0aW1lc3RhbXAiOiIweDZiMGQ2NTQwIiwiZXh0cmFOYXRpdmVGaWVsZCI6InByZXNlcnZlIDxzY3JpcHQ+In19"
+          },
+          {
+            "id": "new",
+            "endpoint": "a",
+            "startedAt": "2026-11-30T12:00:00Z",
+            "observedAt": "2026-11-30T12:00:00Z",
+            "request": {
+              "jsonrpc": "2.0",
+              "id": 1,
+              "method": "eth_getBlockByNumber",
+              "params": [
+                "latest",
+                false
+              ]
+            },
+            "httpStatus": 200,
+            "transport": "response",
+            "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6eyJudW1iZXIiOiIweDYzIiwiaGFzaCI6IjB4MTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMSIsInBhcmVudEhhc2giOiIweDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAiLCJ0aW1lc3RhbXAiOiIweDZiMGQ2NTQwIiwiZXh0cmFOYXRpdmVGaWVsZCI6InByZXNlcnZlIDxzY3JpcHQ+In19"
+          }
+        ]
+      },
+      "expected": {
+        "reorg": "heightRegressed"
+      }
+    },
+    {
+      "id": "rpc-parent-change",
+      "input": {
+        "apiVersion": "2.0",
+        "profile": "ethereum-mainnet-jsonrpc-observation-v1",
+        "version": "1.0",
+        "network": "ethereum-mainnet/1",
+        "sdk": "python-stdlib-jsonrpc/1",
+        "policy": {
+          "maxObservationAgeSeconds": 60,
+          "maxBlockAgeSeconds": 120,
+          "lagBlocks": 3,
+          "maxCompareSkewSeconds": 10
+        },
+        "evaluationAt": "2026-11-30T12:00:00Z",
+        "observations": [
+          {
+            "id": "chain-a",
+            "endpoint": "a",
+            "startedAt": "2026-11-30T12:00:00Z",
+            "observedAt": "2026-11-30T12:00:00Z",
+            "request": {
+              "jsonrpc": "2.0",
+              "id": 1,
+              "method": "eth_chainId",
+              "params": []
+            },
+            "httpStatus": 200,
+            "transport": "response",
+            "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6IjB4MSJ9"
+          },
+          {
+            "id": "old",
+            "endpoint": "a",
+            "startedAt": "2026-11-30T12:00:00Z",
+            "observedAt": "2026-11-30T12:00:00Z",
+            "request": {
+              "jsonrpc": "2.0",
+              "id": 1,
+              "method": "eth_getBlockByNumber",
+              "params": [
+                "latest",
+                false
+              ]
+            },
+            "httpStatus": 200,
+            "transport": "response",
+            "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6eyJudW1iZXIiOiIweDY0IiwiaGFzaCI6IjB4MTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMSIsInBhcmVudEhhc2giOiIweDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAiLCJ0aW1lc3RhbXAiOiIweDZiMGQ2NTQwIiwiZXh0cmFOYXRpdmVGaWVsZCI6InByZXNlcnZlIDxzY3JpcHQ+In19"
+          },
+          {
+            "id": "new",
+            "endpoint": "a",
+            "startedAt": "2026-11-30T12:00:00Z",
+            "observedAt": "2026-11-30T12:00:00Z",
+            "request": {
+              "jsonrpc": "2.0",
+              "id": 1,
+              "method": "eth_getBlockByNumber",
+              "params": [
+                "latest",
+                false
+              ]
+            },
+            "httpStatus": 200,
+            "transport": "response",
+            "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6eyJudW1iZXIiOiIweDY1IiwiaGFzaCI6IjB4MTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMSIsInBhcmVudEhhc2giOiIweGZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmYiLCJ0aW1lc3RhbXAiOiIweDZiMGQ2NTQwIiwiZXh0cmFOYXRpdmVGaWVsZCI6InByZXNlcnZlIDxzY3JpcHQ+In19"
+          }
+        ]
+      },
+      "expected": {
+        "reorg": "parentMismatch"
+      }
+    },
+    {
+      "id": "rpc-compare-lag",
+      "input": {
+        "apiVersion": "2.0",
+        "profile": "ethereum-mainnet-jsonrpc-observation-v1",
+        "version": "1.0",
+        "network": "ethereum-mainnet/1",
+        "sdk": "python-stdlib-jsonrpc/1",
+        "policy": {
+          "maxObservationAgeSeconds": 60,
+          "maxBlockAgeSeconds": 120,
+          "lagBlocks": 3,
+          "maxCompareSkewSeconds": 10
+        },
+        "evaluationAt": "2026-11-30T12:00:00Z",
+        "observations": [
+          {
+            "id": "chain-a",
+            "endpoint": "a",
+            "startedAt": "2026-11-30T12:00:00Z",
+            "observedAt": "2026-11-30T12:00:00Z",
+            "request": {
+              "jsonrpc": "2.0",
+              "id": 1,
+              "method": "eth_chainId",
+              "params": []
+            },
+            "httpStatus": 200,
+            "transport": "response",
+            "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6IjB4MSJ9"
+          },
+          {
+            "id": "block",
+            "endpoint": "a",
+            "startedAt": "2026-11-30T12:00:00Z",
+            "observedAt": "2026-11-30T12:00:00Z",
+            "request": {
+              "jsonrpc": "2.0",
+              "id": 1,
+              "method": "eth_getBlockByNumber",
+              "params": [
+                "latest",
+                false
+              ]
+            },
+            "httpStatus": 200,
+            "transport": "response",
+            "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6eyJudW1iZXIiOiIweDY0IiwiaGFzaCI6IjB4MTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMSIsInBhcmVudEhhc2giOiIweDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAiLCJ0aW1lc3RhbXAiOiIweDZiMGQ2NTQwIiwiZXh0cmFOYXRpdmVGaWVsZCI6InByZXNlcnZlIDxzY3JpcHQ+In19"
+          },
+          {
+            "id": "chain-b",
+            "endpoint": "b",
+            "startedAt": "2026-11-30T12:00:00Z",
+            "observedAt": "2026-11-30T12:00:00Z",
+            "request": {
+              "jsonrpc": "2.0",
+              "id": 1,
+              "method": "eth_chainId",
+              "params": []
+            },
+            "httpStatus": 200,
+            "transport": "response",
+            "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6IjB4MSJ9"
+          },
+          {
+            "id": "other",
+            "endpoint": "b",
+            "startedAt": "2026-11-30T12:00:00Z",
+            "observedAt": "2026-11-30T12:00:00Z",
+            "request": {
+              "jsonrpc": "2.0",
+              "id": 1,
+              "method": "eth_getBlockByNumber",
+              "params": [
+                "latest",
+                false
+              ]
+            },
+            "httpStatus": 200,
+            "transport": "response",
+            "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6eyJudW1iZXIiOiIweDVhIiwiaGFzaCI6IjB4MTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMSIsInBhcmVudEhhc2giOiIweDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAiLCJ0aW1lc3RhbXAiOiIweDZiMGQ2NTQwIiwiZXh0cmFOYXRpdmVGaWVsZCI6InByZXNlcnZlIDxzY3JpcHQ+In19"
+          }
+        ]
+      },
+      "expected": {
+        "comparison": "heightLag"
+      }
+    },
+    {
+      "id": "rpc-compare-equal",
+      "input": {
+        "apiVersion": "2.0",
+        "profile": "ethereum-mainnet-jsonrpc-observation-v1",
+        "version": "1.0",
+        "network": "ethereum-mainnet/1",
+        "sdk": "python-stdlib-jsonrpc/1",
+        "policy": {
+          "maxObservationAgeSeconds": 60,
+          "maxBlockAgeSeconds": 120,
+          "lagBlocks": 3,
+          "maxCompareSkewSeconds": 10
+        },
+        "evaluationAt": "2026-11-30T12:00:00Z",
+        "observations": [
+          {
+            "id": "chain-a",
+            "endpoint": "a",
+            "startedAt": "2026-11-30T12:00:00Z",
+            "observedAt": "2026-11-30T12:00:00Z",
+            "request": {
+              "jsonrpc": "2.0",
+              "id": 1,
+              "method": "eth_chainId",
+              "params": []
+            },
+            "httpStatus": 200,
+            "transport": "response",
+            "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6IjB4MSJ9"
+          },
+          {
+            "id": "block",
+            "endpoint": "a",
+            "startedAt": "2026-11-30T12:00:00Z",
+            "observedAt": "2026-11-30T12:00:00Z",
+            "request": {
+              "jsonrpc": "2.0",
+              "id": 1,
+              "method": "eth_getBlockByNumber",
+              "params": [
+                "latest",
+                false
+              ]
+            },
+            "httpStatus": 200,
+            "transport": "response",
+            "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6eyJudW1iZXIiOiIweDY0IiwiaGFzaCI6IjB4MTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMSIsInBhcmVudEhhc2giOiIweDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAiLCJ0aW1lc3RhbXAiOiIweDZiMGQ2NTQwIiwiZXh0cmFOYXRpdmVGaWVsZCI6InByZXNlcnZlIDxzY3JpcHQ+In19"
+          },
+          {
+            "id": "chain-b",
+            "endpoint": "b",
+            "startedAt": "2026-11-30T12:00:00Z",
+            "observedAt": "2026-11-30T12:00:00Z",
+            "request": {
+              "jsonrpc": "2.0",
+              "id": 1,
+              "method": "eth_chainId",
+              "params": []
+            },
+            "httpStatus": 200,
+            "transport": "response",
+            "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6IjB4MSJ9"
+          },
+          {
+            "id": "other",
+            "endpoint": "b",
+            "startedAt": "2026-11-30T12:00:00Z",
+            "observedAt": "2026-11-30T12:00:00Z",
+            "request": {
+              "jsonrpc": "2.0",
+              "id": 1,
+              "method": "eth_getBlockByNumber",
+              "params": [
+                "latest",
+                false
+              ]
+            },
+            "httpStatus": 200,
+            "transport": "response",
+            "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6eyJudW1iZXIiOiIweDY0IiwiaGFzaCI6IjB4MTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMSIsInBhcmVudEhhc2giOiIweDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAiLCJ0aW1lc3RhbXAiOiIweDZiMGQ2NTQwIiwiZXh0cmFOYXRpdmVGaWVsZCI6InByZXNlcnZlIDxzY3JpcHQ+In19"
+          }
+        ]
+      },
+      "expected": {
+        "comparison": "withinPolicy"
+      }
+    },
+    {
+      "id": "rpc-compare-skew",
+      "input": {
+        "apiVersion": "2.0",
+        "profile": "ethereum-mainnet-jsonrpc-observation-v1",
+        "version": "1.0",
+        "network": "ethereum-mainnet/1",
+        "sdk": "python-stdlib-jsonrpc/1",
+        "policy": {
+          "maxObservationAgeSeconds": 60,
+          "maxBlockAgeSeconds": 120,
+          "lagBlocks": 3,
+          "maxCompareSkewSeconds": 10
+        },
+        "evaluationAt": "2026-11-30T12:00:20Z",
+        "observations": [
+          {
+            "id": "chain-a",
+            "endpoint": "a",
+            "startedAt": "2026-11-30T12:00:00Z",
+            "observedAt": "2026-11-30T12:00:00Z",
+            "request": {
+              "jsonrpc": "2.0",
+              "id": 1,
+              "method": "eth_chainId",
+              "params": []
+            },
+            "httpStatus": 200,
+            "transport": "response",
+            "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6IjB4MSJ9"
+          },
+          {
+            "id": "block",
+            "endpoint": "a",
+            "startedAt": "2026-11-30T12:00:00Z",
+            "observedAt": "2026-11-30T12:00:00Z",
+            "request": {
+              "jsonrpc": "2.0",
+              "id": 1,
+              "method": "eth_getBlockByNumber",
+              "params": [
+                "latest",
+                false
+              ]
+            },
+            "httpStatus": 200,
+            "transport": "response",
+            "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6eyJudW1iZXIiOiIweDY0IiwiaGFzaCI6IjB4MTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMSIsInBhcmVudEhhc2giOiIweDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAiLCJ0aW1lc3RhbXAiOiIweDZiMGQ2NTQwIiwiZXh0cmFOYXRpdmVGaWVsZCI6InByZXNlcnZlIDxzY3JpcHQ+In19"
+          },
+          {
+            "id": "chain-b",
+            "endpoint": "b",
+            "startedAt": "2026-11-30T12:00:00Z",
+            "observedAt": "2026-11-30T12:00:00Z",
+            "request": {
+              "jsonrpc": "2.0",
+              "id": 1,
+              "method": "eth_chainId",
+              "params": []
+            },
+            "httpStatus": 200,
+            "transport": "response",
+            "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6IjB4MSJ9"
+          },
+          {
+            "id": "other",
+            "endpoint": "b",
+            "startedAt": "2026-11-30T12:00:00Z",
+            "observedAt": "2026-11-30T12:00:20Z",
+            "request": {
+              "jsonrpc": "2.0",
+              "id": 1,
+              "method": "eth_getBlockByNumber",
+              "params": [
+                "latest",
+                false
+              ]
+            },
+            "httpStatus": 200,
+            "transport": "response",
+            "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6eyJudW1iZXIiOiIweDY0IiwiaGFzaCI6IjB4MTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMSIsInBhcmVudEhhc2giOiIweDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAiLCJ0aW1lc3RhbXAiOiIweDZiMGQ2NTQwIiwiZXh0cmFOYXRpdmVGaWVsZCI6InByZXNlcnZlIDxzY3JpcHQ+In19"
+          }
+        ]
+      },
+      "expected": {
+        "comparison": "timeSkew"
+      }
+    },
+    {
+      "id": "rpc-compare-conflict",
+      "input": {
+        "apiVersion": "2.0",
+        "profile": "ethereum-mainnet-jsonrpc-observation-v1",
+        "version": "1.0",
+        "network": "ethereum-mainnet/1",
+        "sdk": "python-stdlib-jsonrpc/1",
+        "policy": {
+          "maxObservationAgeSeconds": 60,
+          "maxBlockAgeSeconds": 120,
+          "lagBlocks": 3,
+          "maxCompareSkewSeconds": 10
+        },
+        "evaluationAt": "2026-11-30T12:00:00Z",
+        "observations": [
+          {
+            "id": "chain-a",
+            "endpoint": "a",
+            "startedAt": "2026-11-30T12:00:00Z",
+            "observedAt": "2026-11-30T12:00:00Z",
+            "request": {
+              "jsonrpc": "2.0",
+              "id": 1,
+              "method": "eth_chainId",
+              "params": []
+            },
+            "httpStatus": 200,
+            "transport": "response",
+            "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6IjB4MSJ9"
+          },
+          {
+            "id": "block",
+            "endpoint": "a",
+            "startedAt": "2026-11-30T12:00:00Z",
+            "observedAt": "2026-11-30T12:00:00Z",
+            "request": {
+              "jsonrpc": "2.0",
+              "id": 1,
+              "method": "eth_getBlockByNumber",
+              "params": [
+                "latest",
+                false
+              ]
+            },
+            "httpStatus": 200,
+            "transport": "response",
+            "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6eyJudW1iZXIiOiIweDY0IiwiaGFzaCI6IjB4MTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMSIsInBhcmVudEhhc2giOiIweDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAiLCJ0aW1lc3RhbXAiOiIweDZiMGQ2NTQwIiwiZXh0cmFOYXRpdmVGaWVsZCI6InByZXNlcnZlIDxzY3JpcHQ+In19"
+          },
+          {
+            "id": "chain-b",
+            "endpoint": "b",
+            "startedAt": "2026-11-30T12:00:00Z",
+            "observedAt": "2026-11-30T12:00:00Z",
+            "request": {
+              "jsonrpc": "2.0",
+              "id": 1,
+              "method": "eth_chainId",
+              "params": []
+            },
+            "httpStatus": 200,
+            "transport": "response",
+            "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6IjB4MSJ9"
+          },
+          {
+            "id": "other",
+            "endpoint": "b",
+            "startedAt": "2026-11-30T12:00:00Z",
+            "observedAt": "2026-11-30T12:00:00Z",
+            "request": {
+              "jsonrpc": "2.0",
+              "id": 1,
+              "method": "eth_getBlockByNumber",
+              "params": [
+                "latest",
+                false
+              ]
+            },
+            "httpStatus": 200,
+            "transport": "response",
+            "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6eyJudW1iZXIiOiIweDY0IiwiaGFzaCI6IjB4MjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMiIsInBhcmVudEhhc2giOiIweDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAiLCJ0aW1lc3RhbXAiOiIweDZiMGQ2NTQwIiwiZXh0cmFOYXRpdmVGaWVsZCI6InByZXNlcnZlIDxzY3JpcHQ+In19"
+          }
+        ]
+      },
+      "expected": {
+        "comparison": "hashConflict"
+      }
+    },
+    {
+      "id": "rpc-duplicate",
+      "input": {
+        "apiVersion": "2.0",
+        "profile": "ethereum-mainnet-jsonrpc-observation-v1",
+        "version": "1.0",
+        "network": "ethereum-mainnet/1",
+        "sdk": "python-stdlib-jsonrpc/1",
+        "policy": {
+          "maxObservationAgeSeconds": 60,
+          "maxBlockAgeSeconds": 120,
+          "lagBlocks": 3,
+          "maxCompareSkewSeconds": 10
+        },
+        "evaluationAt": "2026-11-30T12:00:00Z",
+        "observations": [
+          {
+            "id": "chain-a",
+            "endpoint": "a",
+            "startedAt": "2026-11-30T12:00:00Z",
+            "observedAt": "2026-11-30T12:00:00Z",
+            "request": {
+              "jsonrpc": "2.0",
+              "id": 1,
+              "method": "eth_chainId",
+              "params": []
+            },
+            "httpStatus": 200,
+            "transport": "response",
+            "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6IjB4MSJ9"
+          },
+          {
+            "id": "block",
+            "endpoint": "a",
+            "startedAt": "2026-11-30T12:00:00Z",
+            "observedAt": "2026-11-30T12:00:00Z",
+            "request": {
+              "jsonrpc": "2.0",
+              "id": 1,
+              "method": "eth_getBlockByNumber",
+              "params": [
+                "latest",
+                false
+              ]
+            },
+            "httpStatus": 200,
+            "transport": "response",
+            "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6eyJudW1iZXIiOiIweDY0IiwiaGFzaCI6IjB4MTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMSIsInBhcmVudEhhc2giOiIweDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAiLCJ0aW1lc3RhbXAiOiIweDZiMGQ2NTQwIiwiZXh0cmFOYXRpdmVGaWVsZCI6InByZXNlcnZlIDxzY3JpcHQ+In19"
+          },
+          {
+            "id": "block",
+            "endpoint": "a",
+            "startedAt": "2026-11-30T12:00:00Z",
+            "observedAt": "2026-11-30T12:00:00Z",
+            "request": {
+              "jsonrpc": "2.0",
+              "id": 1,
+              "method": "eth_getBlockByNumber",
+              "params": [
+                "latest",
+                false
+              ]
+            },
+            "httpStatus": 200,
+            "transport": "response",
+            "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6eyJudW1iZXIiOiIweDY0IiwiaGFzaCI6IjB4MTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMSIsInBhcmVudEhhc2giOiIweDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAiLCJ0aW1lc3RhbXAiOiIweDZiMGQ2NTQwIiwiZXh0cmFOYXRpdmVGaWVsZCI6InByZXNlcnZlIDxzY3JpcHQ+In19"
+          }
+        ]
+      },
+      "expected": {
+        "duplicates": 1
+      }
+    },
+    {
+      "id": "cctp-complete",
+      "input": {
+        "apiVersion": "2.0",
+        "profile": "circle-iris-cctp-v2-observation-v1",
+        "version": "1.0",
+        "trust": {
+          "authority": "circle-iris-report",
+          "sourceDomain": 0,
+          "destinationDomain": 6,
+          "requiredFinality": 2000,
+          "cctpVersion": 2
+        },
+        "query": {
+          "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "eventNonce": "7"
+        },
+        "observations": [
+          {
+            "id": "iris",
+            "endpoint": "iris-synthetic",
+            "startedAt": "2026-11-30T12:00:00Z",
+            "observedAt": "2026-11-30T12:00:00Z",
+            "request": {
+              "method": "GET",
+              "path": "/v2/messages/0",
+              "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "httpStatus": 200,
+            "transport": "response",
+            "rawBody": "eyJzb3VyY2VUeEhhc2giOiIweGFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWEiLCJtZXNzYWdlcyI6W3siZXZlbnROb25jZSI6IjciLCJjY3RwVmVyc2lvbiI6Miwic3RhdHVzIjoiY29tcGxldGUiLCJtZXNzYWdlIjoiMHgwMDAwMDAwMTAwMDAwMDAwMDAwMDAwMDYwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAzZTgwMDAwMDdkMDAwMDAwMDAxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAxMzg4MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwNjQwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDBhMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAxZTI0MCIsImF0dGVzdGF0aW9uIjoiMHgxMjM0IiwiZm9yd2FyZFN0YXRlIjoiRVhFQ1VURURfVU5UUlVTVEVEIiwiYXJiaXRyYXJ5IjoicHJlc2VydmUifV19"
+          }
+        ]
+      },
+      "expected": {
+        "status": "observed",
+        "attestation": "reportedAvailable",
+        "verify": "notPerformed",
+        "execute": "unknown",
+        "receive": "unknown",
+        "amountBurnedAtomic": "5000",
+        "finality": "reportedThresholdMet"
+      }
+    },
+    {
+      "id": "cctp-uint256",
+      "input": {
+        "apiVersion": "2.0",
+        "profile": "circle-iris-cctp-v2-observation-v1",
+        "version": "1.0",
+        "trust": {
+          "authority": "circle-iris-report",
+          "sourceDomain": 0,
+          "destinationDomain": 6,
+          "requiredFinality": 2000,
+          "cctpVersion": 2
+        },
+        "query": {
+          "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "eventNonce": "7"
+        },
+        "observations": [
+          {
+            "id": "iris",
+            "endpoint": "iris-synthetic",
+            "startedAt": "2026-11-30T12:00:00Z",
+            "observedAt": "2026-11-30T12:00:00Z",
+            "request": {
+              "method": "GET",
+              "path": "/v2/messages/0",
+              "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "httpStatus": 200,
+            "transport": "response",
+            "rawBody": "eyJzb3VyY2VUeEhhc2giOiIweGFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWEiLCJtZXNzYWdlcyI6W3siZXZlbnROb25jZSI6IjciLCJjY3RwVmVyc2lvbiI6Miwic3RhdHVzIjoiY29tcGxldGUiLCJtZXNzYWdlIjoiMHgwMDAwMDAwMTAwMDAwMDAwMDAwMDAwMDYwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAzZTgwMDAwMDdkMDAwMDAwMDAxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjJmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwNjQwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDBhMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAxZTI0MCIsImF0dGVzdGF0aW9uIjoiMHgxMjM0IiwiZm9yd2FyZFN0YXRlIjoiRVhFQ1VURURfVU5UUlVTVEVEIiwiYXJiaXRyYXJ5IjoicHJlc2VydmUifV19"
+          }
+        ]
+      },
+      "expected": {
+        "amountBurnedAtomic": "115792089237316195423570985008687907853269984665640564039457584007913129639935"
+      }
+    },
+    {
+      "id": "cctp-domain-mismatch",
+      "input": {
+        "apiVersion": "2.0",
+        "profile": "circle-iris-cctp-v2-observation-v1",
+        "version": "1.0",
+        "trust": {
+          "authority": "circle-iris-report",
+          "sourceDomain": 0,
+          "destinationDomain": 6,
+          "requiredFinality": 2000,
+          "cctpVersion": 2
+        },
+        "query": {
+          "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "eventNonce": "7"
+        },
+        "observations": [
+          {
+            "id": "iris",
+            "endpoint": "iris-synthetic",
+            "startedAt": "2026-11-30T12:00:00Z",
+            "observedAt": "2026-11-30T12:00:00Z",
+            "request": {
+              "method": "GET",
+              "path": "/v2/messages/0",
+              "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "httpStatus": 200,
+            "transport": "response",
+            "rawBody": "eyJzb3VyY2VUeEhhc2giOiIweGFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWEiLCJtZXNzYWdlcyI6W3siZXZlbnROb25jZSI6IjciLCJjY3RwVmVyc2lvbiI6Miwic3RhdHVzIjoiY29tcGxldGUiLCJtZXNzYWdlIjoiMHgwMDAwMDAwMTAwMDAwMDA3MDAwMDAwMDYwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAzZTgwMDAwMDdkMDAwMDAwMDAxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAxMzg4MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwNjQwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDBhMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAxZTI0MCIsImF0dGVzdGF0aW9uIjoiMHgxMjM0IiwiZm9yd2FyZFN0YXRlIjoiRVhFQ1VURURfVU5UUlVTVEVEIiwiYXJiaXRyYXJ5IjoicHJlc2VydmUifV19"
+          }
+        ]
+      },
+      "expected": {
+        "status": "domainBindingUnknown",
+        "attestation": "unknown",
+        "receive": "unknown"
+      }
+    },
+    {
+      "id": "cctp-message-version",
+      "input": {
+        "apiVersion": "2.0",
+        "profile": "circle-iris-cctp-v2-observation-v1",
+        "version": "1.0",
+        "trust": {
+          "authority": "circle-iris-report",
+          "sourceDomain": 0,
+          "destinationDomain": 6,
+          "requiredFinality": 2000,
+          "cctpVersion": 2
+        },
+        "query": {
+          "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "eventNonce": "7"
+        },
+        "observations": [
+          {
+            "id": "iris",
+            "endpoint": "iris-synthetic",
+            "startedAt": "2026-11-30T12:00:00Z",
+            "observedAt": "2026-11-30T12:00:00Z",
+            "request": {
+              "method": "GET",
+              "path": "/v2/messages/0",
+              "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "httpStatus": 200,
+            "transport": "response",
+            "rawBody": "eyJzb3VyY2VUeEhhc2giOiIweGFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWEiLCJtZXNzYWdlcyI6W3siZXZlbnROb25jZSI6IjciLCJjY3RwVmVyc2lvbiI6Miwic3RhdHVzIjoiY29tcGxldGUiLCJtZXNzYWdlIjoiMHgwMDAwMDAwMjAwMDAwMDAwMDAwMDAwMDYwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAzZTgwMDAwMDdkMDAwMDAwMDAxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAxMzg4MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwNjQwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDBhMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAxZTI0MCIsImF0dGVzdGF0aW9uIjoiMHgxMjM0IiwiZm9yd2FyZFN0YXRlIjoiRVhFQ1VURURfVU5UUlVTVEVEIiwiYXJiaXRyYXJ5IjoicHJlc2VydmUifV19"
+          }
+        ]
+      },
+      "expected": {
+        "status": "messageVersionUnknown"
+      }
+    },
+    {
+      "id": "cctp-short",
+      "input": {
+        "apiVersion": "2.0",
+        "profile": "circle-iris-cctp-v2-observation-v1",
+        "version": "1.0",
+        "trust": {
+          "authority": "circle-iris-report",
+          "sourceDomain": 0,
+          "destinationDomain": 6,
+          "requiredFinality": 2000,
+          "cctpVersion": 2
+        },
+        "query": {
+          "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "eventNonce": "7"
+        },
+        "observations": [
+          {
+            "id": "iris",
+            "endpoint": "iris-synthetic",
+            "startedAt": "2026-11-30T12:00:00Z",
+            "observedAt": "2026-11-30T12:00:00Z",
+            "request": {
+              "method": "GET",
+              "path": "/v2/messages/0",
+              "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "httpStatus": 200,
+            "transport": "response",
+            "rawBody": "eyJzb3VyY2VUeEhhc2giOiIweGFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWEiLCJtZXNzYWdlcyI6W3siZXZlbnROb25jZSI6IjciLCJjY3RwVmVyc2lvbiI6Miwic3RhdHVzIjoiY29tcGxldGUiLCJtZXNzYWdlIjoiMHgxMjM0IiwiYXR0ZXN0YXRpb24iOiIweDEyMzQiLCJmb3J3YXJkU3RhdGUiOiJFWEVDVVRFRF9VTlRSVVNURUQiLCJhcmJpdHJhcnkiOiJwcmVzZXJ2ZSJ9XX0="
+          }
+        ]
+      },
+      "expected": {
+        "status": "messageEncodingUnknown"
+      }
+    },
+    {
+      "id": "cctp-finality-below",
+      "input": {
+        "apiVersion": "2.0",
+        "profile": "circle-iris-cctp-v2-observation-v1",
+        "version": "1.0",
+        "trust": {
+          "authority": "circle-iris-report",
+          "sourceDomain": 0,
+          "destinationDomain": 6,
+          "requiredFinality": 2000,
+          "cctpVersion": 2
+        },
+        "query": {
+          "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "eventNonce": "7"
+        },
+        "observations": [
+          {
+            "id": "iris",
+            "endpoint": "iris-synthetic",
+            "startedAt": "2026-11-30T12:00:00Z",
+            "observedAt": "2026-11-30T12:00:00Z",
+            "request": {
+              "method": "GET",
+              "path": "/v2/messages/0",
+              "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "httpStatus": 200,
+            "transport": "response",
+            "rawBody": "eyJzb3VyY2VUeEhhc2giOiIweGFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWEiLCJtZXNzYWdlcyI6W3siZXZlbnROb25jZSI6IjciLCJjY3RwVmVyc2lvbiI6Miwic3RhdHVzIjoiY29tcGxldGUiLCJtZXNzYWdlIjoiMHgwMDAwMDAwMTAwMDAwMDAwMDAwMDAwMDYwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAzZTgwMDAwMDNlODAwMDAwMDAxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAxMzg4MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwNjQwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDBhMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAxZTI0MCIsImF0dGVzdGF0aW9uIjoiMHgxMjM0IiwiZm9yd2FyZFN0YXRlIjoiRVhFQ1VURURfVU5UUlVTVEVEIiwiYXJiaXRyYXJ5IjoicHJlc2VydmUifV19"
+          }
+        ]
+      },
+      "expected": {
+        "finality": "reportedThresholdBelowRequired",
+        "receive": "unknown"
+      }
+    },
+    {
+      "id": "cctp-pending",
+      "input": {
+        "apiVersion": "2.0",
+        "profile": "circle-iris-cctp-v2-observation-v1",
+        "version": "1.0",
+        "trust": {
+          "authority": "circle-iris-report",
+          "sourceDomain": 0,
+          "destinationDomain": 6,
+          "requiredFinality": 2000,
+          "cctpVersion": 2
+        },
+        "query": {
+          "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "eventNonce": "7"
+        },
+        "observations": [
+          {
+            "id": "iris",
+            "endpoint": "iris-synthetic",
+            "startedAt": "2026-11-30T12:00:00Z",
+            "observedAt": "2026-11-30T12:00:00Z",
+            "request": {
+              "method": "GET",
+              "path": "/v2/messages/0",
+              "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "httpStatus": 200,
+            "transport": "response",
+            "rawBody": "eyJzb3VyY2VUeEhhc2giOiIweGFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWEiLCJtZXNzYWdlcyI6W3siZXZlbnROb25jZSI6IjciLCJjY3RwVmVyc2lvbiI6Miwic3RhdHVzIjoicGVuZGluZyIsIm1lc3NhZ2UiOiIweDAwMDAwMDAxMDAwMDAwMDAwMDAwMDAwNjAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDNlODAwMDAwN2QwMDAwMDAwMDExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDEzODgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDA2NDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMGEwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDFlMjQwIiwiYXR0ZXN0YXRpb24iOiIweDEyMzQiLCJmb3J3YXJkU3RhdGUiOiJFWEVDVVRFRF9VTlRSVVNURUQiLCJhcmJpdHJhcnkiOiJwcmVzZXJ2ZSJ9XX0="
+          }
+        ]
+      },
+      "expected": {
+        "attestation": "pending",
+        "receive": "unknown"
+      }
+    },
+    {
+      "id": "cctp-unknown-status",
+      "input": {
+        "apiVersion": "2.0",
+        "profile": "circle-iris-cctp-v2-observation-v1",
+        "version": "1.0",
+        "trust": {
+          "authority": "circle-iris-report",
+          "sourceDomain": 0,
+          "destinationDomain": 6,
+          "requiredFinality": 2000,
+          "cctpVersion": 2
+        },
+        "query": {
+          "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "eventNonce": "7"
+        },
+        "observations": [
+          {
+            "id": "iris",
+            "endpoint": "iris-synthetic",
+            "startedAt": "2026-11-30T12:00:00Z",
+            "observedAt": "2026-11-30T12:00:00Z",
+            "request": {
+              "method": "GET",
+              "path": "/v2/messages/0",
+              "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "httpStatus": 200,
+            "transport": "response",
+            "rawBody": "eyJzb3VyY2VUeEhhc2giOiIweGFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWEiLCJtZXNzYWdlcyI6W3siZXZlbnROb25jZSI6IjciLCJjY3RwVmVyc2lvbiI6Miwic3RhdHVzIjoiTkVXX1NUQVRFIiwibWVzc2FnZSI6IjB4MDAwMDAwMDEwMDAwMDAwMDAwMDAwMDA2MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwM2U4MDAwMDA3ZDAwMDAwMDAwMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTEyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMTM4ODAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDY0MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwYTAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMWUyNDAiLCJhdHRlc3RhdGlvbiI6IjB4MTIzNCIsImZvcndhcmRTdGF0ZSI6IkVYRUNVVEVEX1VOVFJVU1RFRCIsImFyYml0cmFyeSI6InByZXNlcnZlIn1dfQ=="
+          }
+        ]
+      },
+      "expected": {
+        "status": "nativeStatusUnknown"
+      }
+    },
+    {
+      "id": "cctp-native-version",
+      "input": {
+        "apiVersion": "2.0",
+        "profile": "circle-iris-cctp-v2-observation-v1",
+        "version": "1.0",
+        "trust": {
+          "authority": "circle-iris-report",
+          "sourceDomain": 0,
+          "destinationDomain": 6,
+          "requiredFinality": 2000,
+          "cctpVersion": 2
+        },
+        "query": {
+          "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "eventNonce": "7"
+        },
+        "observations": [
+          {
+            "id": "iris",
+            "endpoint": "iris-synthetic",
+            "startedAt": "2026-11-30T12:00:00Z",
+            "observedAt": "2026-11-30T12:00:00Z",
+            "request": {
+              "method": "GET",
+              "path": "/v2/messages/0",
+              "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "httpStatus": 200,
+            "transport": "response",
+            "rawBody": "eyJzb3VyY2VUeEhhc2giOiIweGFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWEiLCJtZXNzYWdlcyI6W3siZXZlbnROb25jZSI6IjciLCJjY3RwVmVyc2lvbiI6Mywic3RhdHVzIjoiY29tcGxldGUiLCJtZXNzYWdlIjoiMHgwMDAwMDAwMTAwMDAwMDAwMDAwMDAwMDYwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAzZTgwMDAwMDdkMDAwMDAwMDAxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAxMzg4MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwNjQwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDBhMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAxZTI0MCIsImF0dGVzdGF0aW9uIjoiMHgxMjM0IiwiZm9yd2FyZFN0YXRlIjoiRVhFQ1VURURfVU5UUlVTVEVEIiwiYXJiaXRyYXJ5IjoicHJlc2VydmUifV19"
+          }
+        ]
+      },
+      "expected": {
+        "status": "nativeVersionUnknown"
+      }
+    },
+    {
+      "id": "cctp-missing-attestation",
+      "input": {
+        "apiVersion": "2.0",
+        "profile": "circle-iris-cctp-v2-observation-v1",
+        "version": "1.0",
+        "trust": {
+          "authority": "circle-iris-report",
+          "sourceDomain": 0,
+          "destinationDomain": 6,
+          "requiredFinality": 2000,
+          "cctpVersion": 2
+        },
+        "query": {
+          "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "eventNonce": "7"
+        },
+        "observations": [
+          {
+            "id": "iris",
+            "endpoint": "iris-synthetic",
+            "startedAt": "2026-11-30T12:00:00Z",
+            "observedAt": "2026-11-30T12:00:00Z",
+            "request": {
+              "method": "GET",
+              "path": "/v2/messages/0",
+              "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "httpStatus": 200,
+            "transport": "response",
+            "rawBody": "eyJzb3VyY2VUeEhhc2giOiIweGFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWEiLCJtZXNzYWdlcyI6W3siZXZlbnROb25jZSI6IjciLCJjY3RwVmVyc2lvbiI6Miwic3RhdHVzIjoiY29tcGxldGUiLCJtZXNzYWdlIjoiMHgwMDAwMDAwMTAwMDAwMDAwMDAwMDAwMDYwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAzZTgwMDAwMDdkMDAwMDAwMDAxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAxMzg4MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwNjQwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDBhMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAxZTI0MCIsImF0dGVzdGF0aW9uIjoiUEVORElORyIsImZvcndhcmRTdGF0ZSI6IkVYRUNVVEVEX1VOVFJVU1RFRCIsImFyYml0cmFyeSI6InByZXNlcnZlIn1dfQ=="
+          }
+        ]
+      },
+      "expected": {
+        "status": "attestationUnknown"
+      }
+    },
+    {
+      "id": "cctp-wrong-tx",
+      "input": {
+        "apiVersion": "2.0",
+        "profile": "circle-iris-cctp-v2-observation-v1",
+        "version": "1.0",
+        "trust": {
+          "authority": "circle-iris-report",
+          "sourceDomain": 0,
+          "destinationDomain": 6,
+          "requiredFinality": 2000,
+          "cctpVersion": 2
+        },
+        "query": {
+          "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "eventNonce": "7"
+        },
+        "observations": [
+          {
+            "id": "iris",
+            "endpoint": "iris-synthetic",
+            "startedAt": "2026-11-30T12:00:00Z",
+            "observedAt": "2026-11-30T12:00:00Z",
+            "request": {
+              "method": "GET",
+              "path": "/v2/messages/0",
+              "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "httpStatus": 200,
+            "transport": "response",
+            "rawBody": "eyJzb3VyY2VUeEhhc2giOiIweGJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmIiLCJtZXNzYWdlcyI6W3siZXZlbnROb25jZSI6IjciLCJjY3RwVmVyc2lvbiI6Miwic3RhdHVzIjoiY29tcGxldGUiLCJtZXNzYWdlIjoiMHgwMDAwMDAwMTAwMDAwMDAwMDAwMDAwMDYwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAzZTgwMDAwMDdkMDAwMDAwMDAxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAxMzg4MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwNjQwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDBhMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAxZTI0MCIsImF0dGVzdGF0aW9uIjoiMHgxMjM0IiwiZm9yd2FyZFN0YXRlIjoiRVhFQ1VURURfVU5UUlVTVEVEIiwiYXJiaXRyYXJ5IjoicHJlc2VydmUifV19"
+          }
+        ]
+      },
+      "expected": {
+        "status": "txBindingUnknown",
+        "receive": "unknown"
+      }
+    },
+    {
+      "id": "cctp-missing",
+      "input": {
+        "apiVersion": "2.0",
+        "profile": "circle-iris-cctp-v2-observation-v1",
+        "version": "1.0",
+        "trust": {
+          "authority": "circle-iris-report",
+          "sourceDomain": 0,
+          "destinationDomain": 6,
+          "requiredFinality": 2000,
+          "cctpVersion": 2
+        },
+        "query": {
+          "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "eventNonce": "7"
+        },
+        "observations": [
+          {
+            "id": "iris",
+            "endpoint": "iris-synthetic",
+            "startedAt": "2026-11-30T12:00:00Z",
+            "observedAt": "2026-11-30T12:00:00Z",
+            "request": {
+              "method": "GET",
+              "path": "/v2/messages/0",
+              "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "httpStatus": 200,
+            "transport": "response",
+            "rawBody": "eyJzb3VyY2VUeEhhc2giOiIweGFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWEiLCJtZXNzYWdlcyI6W119"
+          }
+        ]
+      },
+      "expected": {
+        "status": "messageMissing",
+        "receive": "unknown"
+      }
+    },
+    {
+      "id": "cctp-ambiguous",
+      "input": {
+        "apiVersion": "2.0",
+        "profile": "circle-iris-cctp-v2-observation-v1",
+        "version": "1.0",
+        "trust": {
+          "authority": "circle-iris-report",
+          "sourceDomain": 0,
+          "destinationDomain": 6,
+          "requiredFinality": 2000,
+          "cctpVersion": 2
+        },
+        "query": {
+          "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "eventNonce": "7"
+        },
+        "observations": [
+          {
+            "id": "iris",
+            "endpoint": "iris-synthetic",
+            "startedAt": "2026-11-30T12:00:00Z",
+            "observedAt": "2026-11-30T12:00:00Z",
+            "request": {
+              "method": "GET",
+              "path": "/v2/messages/0",
+              "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "httpStatus": 200,
+            "transport": "response",
+            "rawBody": "eyJzb3VyY2VUeEhhc2giOiIweGFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWEiLCJtZXNzYWdlcyI6W3siZXZlbnROb25jZSI6IjciLCJjY3RwVmVyc2lvbiI6Miwic3RhdHVzIjoiY29tcGxldGUiLCJtZXNzYWdlIjoiMHgwMDAwMDAwMTAwMDAwMDAwMDAwMDAwMDYwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAzZTgwMDAwMDdkMDAwMDAwMDAxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAxMzg4MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwNjQwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDBhMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAxZTI0MCIsImF0dGVzdGF0aW9uIjoiMHgxMjM0IiwiZm9yd2FyZFN0YXRlIjoiRVhFQ1VURURfVU5UUlVTVEVEIiwiYXJiaXRyYXJ5IjoicHJlc2VydmUifSx7ImV2ZW50Tm9uY2UiOiI3IiwiY2N0cFZlcnNpb24iOjIsInN0YXR1cyI6ImNvbXBsZXRlIiwibWVzc2FnZSI6IjB4MDAwMDAwMDEwMDAwMDAwMDAwMDAwMDA2MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwM2U4MDAwMDA3ZDAwMDAwMDAwMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTEyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMTM4ODAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDY0MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwYTAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMWUyNDAiLCJhdHRlc3RhdGlvbiI6IjB4MTIzNCIsImZvcndhcmRTdGF0ZSI6IkVYRUNVVEVEX1VOVFJVU1RFRCIsImFyYml0cmFyeSI6InByZXNlcnZlIn1dfQ=="
+          }
+        ]
+      },
+      "expected": {
+        "status": "ambiguousMessage",
+        "receive": "unknown"
+      }
+    },
+    {
+      "id": "cctp-timeout",
+      "input": {
+        "apiVersion": "2.0",
+        "profile": "circle-iris-cctp-v2-observation-v1",
+        "version": "1.0",
+        "trust": {
+          "authority": "circle-iris-report",
+          "sourceDomain": 0,
+          "destinationDomain": 6,
+          "requiredFinality": 2000,
+          "cctpVersion": 2
+        },
+        "query": {
+          "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "eventNonce": "7"
+        },
+        "observations": [
+          {
+            "id": "iris",
+            "endpoint": "iris-synthetic",
+            "startedAt": "2026-11-30T12:00:00Z",
+            "observedAt": "2026-11-30T12:00:00Z",
+            "request": {
+              "method": "GET",
+              "path": "/v2/messages/0",
+              "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "httpStatus": 200,
+            "transport": "timeout",
+            "rawBody": "eyJzb3VyY2VUeEhhc2giOiIweGFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWEiLCJtZXNzYWdlcyI6W3siZXZlbnROb25jZSI6IjciLCJjY3RwVmVyc2lvbiI6Miwic3RhdHVzIjoiY29tcGxldGUiLCJtZXNzYWdlIjoiMHgwMDAwMDAwMTAwMDAwMDAwMDAwMDAwMDYwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAzZTgwMDAwMDdkMDAwMDAwMDAxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAxMzg4MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwNjQwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDBhMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAxZTI0MCIsImF0dGVzdGF0aW9uIjoiMHgxMjM0IiwiZm9yd2FyZFN0YXRlIjoiRVhFQ1VURURfVU5UUlVTVEVEIiwiYXJiaXRyYXJ5IjoicHJlc2VydmUifV19"
+          }
+        ]
+      },
+      "expected": {
+        "status": "timeout",
+        "receive": "unknown"
+      }
+    },
+    {
+      "id": "cctp-disconnected",
+      "input": {
+        "apiVersion": "2.0",
+        "profile": "circle-iris-cctp-v2-observation-v1",
+        "version": "1.0",
+        "trust": {
+          "authority": "circle-iris-report",
+          "sourceDomain": 0,
+          "destinationDomain": 6,
+          "requiredFinality": 2000,
+          "cctpVersion": 2
+        },
+        "query": {
+          "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "eventNonce": "7"
+        },
+        "observations": [
+          {
+            "id": "iris",
+            "endpoint": "iris-synthetic",
+            "startedAt": "2026-11-30T12:00:00Z",
+            "observedAt": "2026-11-30T12:00:00Z",
+            "request": {
+              "method": "GET",
+              "path": "/v2/messages/0",
+              "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "httpStatus": 200,
+            "transport": "disconnected",
+            "rawBody": "eyJzb3VyY2VUeEhhc2giOiIweGFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWEiLCJtZXNzYWdlcyI6W3siZXZlbnROb25jZSI6IjciLCJjY3RwVmVyc2lvbiI6Miwic3RhdHVzIjoiY29tcGxldGUiLCJtZXNzYWdlIjoiMHgwMDAwMDAwMTAwMDAwMDAwMDAwMDAwMDYwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAzZTgwMDAwMDdkMDAwMDAwMDAxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAxMzg4MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwNjQwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDBhMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAxZTI0MCIsImF0dGVzdGF0aW9uIjoiMHgxMjM0IiwiZm9yd2FyZFN0YXRlIjoiRVhFQ1VURURfVU5UUlVTVEVEIiwiYXJiaXRyYXJ5IjoicHJlc2VydmUifV19"
+          }
+        ]
+      },
+      "expected": {
+        "status": "disconnected",
+        "receive": "unknown"
+      }
+    },
+    {
+      "id": "cctp-rate-limit",
+      "input": {
+        "apiVersion": "2.0",
+        "profile": "circle-iris-cctp-v2-observation-v1",
+        "version": "1.0",
+        "trust": {
+          "authority": "circle-iris-report",
+          "sourceDomain": 0,
+          "destinationDomain": 6,
+          "requiredFinality": 2000,
+          "cctpVersion": 2
+        },
+        "query": {
+          "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "eventNonce": "7"
+        },
+        "observations": [
+          {
+            "id": "iris",
+            "endpoint": "iris-synthetic",
+            "startedAt": "2026-11-30T12:00:00Z",
+            "observedAt": "2026-11-30T12:00:00Z",
+            "request": {
+              "method": "GET",
+              "path": "/v2/messages/0",
+              "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "httpStatus": 429,
+            "transport": "response",
+            "rawBody": "eyJzb3VyY2VUeEhhc2giOiIweGFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWEiLCJtZXNzYWdlcyI6W3siZXZlbnROb25jZSI6IjciLCJjY3RwVmVyc2lvbiI6Miwic3RhdHVzIjoiY29tcGxldGUiLCJtZXNzYWdlIjoiMHgwMDAwMDAwMTAwMDAwMDAwMDAwMDAwMDYwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAzZTgwMDAwMDdkMDAwMDAwMDAxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAxMzg4MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwNjQwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDBhMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAxZTI0MCIsImF0dGVzdGF0aW9uIjoiMHgxMjM0IiwiZm9yd2FyZFN0YXRlIjoiRVhFQ1VURURfVU5UUlVTVEVEIiwiYXJiaXRyYXJ5IjoicHJlc2VydmUifV19"
+          }
+        ]
+      },
+      "expected": {
+        "status": "rateLimited",
+        "receive": "unknown"
+      }
+    },
+    {
+      "id": "cctp-duplicate",
+      "input": {
+        "apiVersion": "2.0",
+        "profile": "circle-iris-cctp-v2-observation-v1",
+        "version": "1.0",
+        "trust": {
+          "authority": "circle-iris-report",
+          "sourceDomain": 0,
+          "destinationDomain": 6,
+          "requiredFinality": 2000,
+          "cctpVersion": 2
+        },
+        "query": {
+          "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "eventNonce": "7"
+        },
+        "observations": [
+          {
+            "id": "iris",
+            "endpoint": "iris-synthetic",
+            "startedAt": "2026-11-30T12:00:00Z",
+            "observedAt": "2026-11-30T12:00:00Z",
+            "request": {
+              "method": "GET",
+              "path": "/v2/messages/0",
+              "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "httpStatus": 200,
+            "transport": "response",
+            "rawBody": "eyJzb3VyY2VUeEhhc2giOiIweGFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWEiLCJtZXNzYWdlcyI6W3siZXZlbnROb25jZSI6IjciLCJjY3RwVmVyc2lvbiI6Miwic3RhdHVzIjoiY29tcGxldGUiLCJtZXNzYWdlIjoiMHgwMDAwMDAwMTAwMDAwMDAwMDAwMDAwMDYwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAzZTgwMDAwMDdkMDAwMDAwMDAxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAxMzg4MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwNjQwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDBhMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAxZTI0MCIsImF0dGVzdGF0aW9uIjoiMHgxMjM0IiwiZm9yd2FyZFN0YXRlIjoiRVhFQ1VURURfVU5UUlVTVEVEIiwiYXJiaXRyYXJ5IjoicHJlc2VydmUifV19"
+          },
+          {
+            "id": "iris",
+            "endpoint": "iris-synthetic",
+            "startedAt": "2026-11-30T12:00:00Z",
+            "observedAt": "2026-11-30T12:00:00Z",
+            "request": {
+              "method": "GET",
+              "path": "/v2/messages/0",
+              "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "httpStatus": 200,
+            "transport": "response",
+            "rawBody": "eyJzb3VyY2VUeEhhc2giOiIweGFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWEiLCJtZXNzYWdlcyI6W3siZXZlbnROb25jZSI6IjciLCJjY3RwVmVyc2lvbiI6Miwic3RhdHVzIjoiY29tcGxldGUiLCJtZXNzYWdlIjoiMHgwMDAwMDAwMTAwMDAwMDAwMDAwMDAwMDYwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAzZTgwMDAwMDdkMDAwMDAwMDAxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAxMzg4MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwNjQwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDBhMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAxZTI0MCIsImF0dGVzdGF0aW9uIjoiMHgxMjM0IiwiZm9yd2FyZFN0YXRlIjoiRVhFQ1VURURfVU5UUlVTVEVEIiwiYXJiaXRyYXJ5IjoicHJlc2VydmUifV19"
+          }
+        ]
+      },
+      "expected": {
+        "duplicates": 1,
+        "receive": "unknown"
+      }
+    },
+    {
+      "id": "cctp-delayed-attestation",
+      "input": {
+        "apiVersion": "2.0",
+        "profile": "circle-iris-cctp-v2-observation-v1",
+        "version": "1.0",
+        "trust": {
+          "authority": "circle-iris-report",
+          "sourceDomain": 0,
+          "destinationDomain": 6,
+          "requiredFinality": 2000,
+          "cctpVersion": 2
+        },
+        "query": {
+          "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "eventNonce": "7"
+        },
+        "observations": [
+          {
+            "id": "iris",
+            "endpoint": "iris-synthetic",
+            "startedAt": "2026-11-30T12:00:00Z",
+            "observedAt": "2026-11-30T12:00:00Z",
+            "request": {
+              "method": "GET",
+              "path": "/v2/messages/0",
+              "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "httpStatus": 200,
+            "transport": "response",
+            "rawBody": "eyJzb3VyY2VUeEhhc2giOiIweGFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWEiLCJtZXNzYWdlcyI6W3siZXZlbnROb25jZSI6IjciLCJjY3RwVmVyc2lvbiI6Miwic3RhdHVzIjoicGVuZGluZyIsIm1lc3NhZ2UiOiIweDAwMDAwMDAxMDAwMDAwMDAwMDAwMDAwNjAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDNlODAwMDAwN2QwMDAwMDAwMDExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDEzODgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDA2NDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMGEwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDFlMjQwIiwiYXR0ZXN0YXRpb24iOiIweDEyMzQiLCJmb3J3YXJkU3RhdGUiOiJFWEVDVVRFRF9VTlRSVVNURUQiLCJhcmJpdHJhcnkiOiJwcmVzZXJ2ZSJ9XX0="
+          },
+          {
+            "id": "iris-later",
+            "endpoint": "iris-synthetic",
+            "startedAt": "2026-11-30T12:00:00Z",
+            "observedAt": "2026-11-30T12:00:30Z",
+            "request": {
+              "method": "GET",
+              "path": "/v2/messages/0",
+              "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "httpStatus": 200,
+            "transport": "response",
+            "rawBody": "eyJzb3VyY2VUeEhhc2giOiIweGFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWEiLCJtZXNzYWdlcyI6W3siZXZlbnROb25jZSI6IjciLCJjY3RwVmVyc2lvbiI6Miwic3RhdHVzIjoiY29tcGxldGUiLCJtZXNzYWdlIjoiMHgwMDAwMDAwMTAwMDAwMDAwMDAwMDAwMDYwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAzZTgwMDAwMDdkMDAwMDAwMDAxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAxMzg4MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwNjQwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDBhMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAxZTI0MCIsImF0dGVzdGF0aW9uIjoiMHgxMjM0IiwiZm9yd2FyZFN0YXRlIjoiRVhFQ1VURURfVU5UUlVTVEVEIiwiYXJiaXRyYXJ5IjoicHJlc2VydmUifV19"
+          }
+        ]
+      },
+      "expected": {
+        "attestation": "reportedAvailable",
+        "execute": "unknown",
+        "receive": "unknown"
+      }
+    },
+    {
+      "id": "cctp-malformed",
+      "input": {
+        "apiVersion": "2.0",
+        "profile": "circle-iris-cctp-v2-observation-v1",
+        "version": "1.0",
+        "trust": {
+          "authority": "circle-iris-report",
+          "sourceDomain": 0,
+          "destinationDomain": 6,
+          "requiredFinality": 2000,
+          "cctpVersion": 2
+        },
+        "query": {
+          "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "eventNonce": "7"
+        },
+        "observations": [
+          {
+            "id": "iris",
+            "endpoint": "iris-synthetic",
+            "startedAt": "2026-11-30T12:00:00Z",
+            "observedAt": "2026-11-30T12:00:00Z",
+            "request": {
+              "method": "GET",
+              "path": "/v2/messages/0",
+              "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "httpStatus": 200,
+            "transport": "response",
+            "rawBody": "ew=="
+          }
+        ]
+      },
+      "expected": {
+        "status": "malformed",
+        "receive": "unknown"
+      }
+    }
+  ]
+}

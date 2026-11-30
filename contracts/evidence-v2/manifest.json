@@ -1,0 +1,71 @@
+{
+  "acceptedCMP02": {
+    "path": "contracts/cmp02-v1/manifest.json",
+    "sha256": "a382f393055df82526cf8c24041eda90781e948b98f8f0bb83fe8eab209c738c"
+  },
+  "apiVersion": "2.0",
+  "consumers": {
+    "G1": "OPTIONAL_NOT_REOPENED",
+    "G3": "NOT_YET_ADOPTED",
+    "G4": "NOT_YET_ADOPTED",
+    "G6": "NOT_YET_ADOPTED"
+  },
+  "files": [
+    {
+      "bytes": 2833,
+      "path": "cctp.schema.json",
+      "sha256": "03ddbe4fed0dd2c22a404a9c6f6997d8d24ce2fa536044e8a1ba0544adec5833"
+    },
+    {
+      "bytes": 1194,
+      "path": "lab-session-example.json",
+      "sha256": "aea3627e53b815bd59bbaad8cf09fb5ab3145127b2d02bbaf7c3f0eb9dc48b51"
+    },
+    {
+      "bytes": 2704,
+      "path": "lab-session.schema.json",
+      "sha256": "4853352e3d5db807d3aeb7eeef4fa1fbd41938f29e1b2f2f9ba8bd03ce668acd"
+    },
+    {
+      "bytes": 448,
+      "path": "legacy-wrapper.schema.json",
+      "sha256": "2ac30414188b78febb8c2ce2126ac333c8d1b18d16861c88d6c53016f500cdde"
+    },
+    {
+      "bytes": 103948,
+      "path": "native-vectors.json",
+      "sha256": "da1aa5ce6036fb4c594bcf2929f0f1ab922f7a0fe2e4eb72847f7483190f565c"
+    },
+    {
+      "bytes": 9238,
+      "path": "README.md",
+      "sha256": "7989665568fdeee866506027bdff24c219c01144df3f5b5f302ef36d094b8080"
+    },
+    {
+      "bytes": 2844,
+      "path": "rpc.schema.json",
+      "sha256": "a7d49b4f96ecb858363c157e4e3270a98c6cd6e2d04ae275d1af7ba54affbebc"
+    }
+  ],
+  "producerSources": [
+    {
+      "path": "adapters/evidence_profiles.py",
+      "sha256": "a19ee7aa8dd156bb71d9316d68ad81a4b858f68de68d2d711468a690f384cb7d"
+    },
+    {
+      "path": "adapters/runner.py",
+      "sha256": "187818aec29ffea324de2aec8e9daff648e1d5b6ae4944c49acc8917bab958f6"
+    },
+    {
+      "path": "adapters/lab_flow.py",
+      "sha256": "dc9d27f5ba55ab4f2ba17ea3ae2e308b80ea22e707ae2032e2e00309d3245464"
+    },
+    {
+      "path": "tools/evidence_cli.py",
+      "sha256": "2336543ae20831eeea484f7d5029510df92b817e1228658674544b0e61c3a87f"
+    }
+  ],
+  "profileVersion": "1.0",
+  "schema": "g2-owned-evidence-contract-manifest-v1",
+  "scope": "Synthetic/native-observation producer conformance; no deployed protocol certification, token accounting or independent consumer adoption."
+}

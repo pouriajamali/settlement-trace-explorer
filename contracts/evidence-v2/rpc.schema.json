@@ -1,0 +1,128 @@
+{
+  "$id": "https://example.invalid/settlement-trace/ethereum-mainnet-observation-v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "apiVersion": {
+      "const": "2.0"
+    },
+    "evaluationAt": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "network": {
+      "const": "ethereum-mainnet/1"
+    },
+    "observations": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "endpoint": {
+            "type": "string"
+          },
+          "httpStatus": {
+            "maximum": 599,
+            "minimum": 100,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "id": {
+            "type": "string"
+          },
+          "observedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "rawBody": {
+            "contentEncoding": "base64",
+            "maxLength": 262144,
+            "type": "string"
+          },
+          "request": {
+            "type": "object"
+          },
+          "startedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "transport": {
+            "enum": [
+              "response",
+              "timeout",
+              "disconnected",
+              "bodyLimit"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "endpoint",
+          "startedAt",
+          "observedAt",
+          "request",
+          "httpStatus",
+          "transport",
+          "rawBody"
+        ],
+        "type": "object"
+      },
+      "maxItems": 64,
+      "type": "array"
+    },
+    "policy": {
+      "additionalProperties": false,
+      "properties": {
+        "lagBlocks": {
+          "maximum": 100000,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "maxBlockAgeSeconds": {
+          "maximum": 86400,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "maxCompareSkewSeconds": {
+          "maximum": 86400,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "maxObservationAgeSeconds": {
+          "maximum": 86400,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "maxObservationAgeSeconds",
+        "maxBlockAgeSeconds",
+        "lagBlocks",
+        "maxCompareSkewSeconds"
+      ],
+      "type": "object"
+    },
+    "profile": {
+      "const": "ethereum-mainnet-jsonrpc-observation-v1"
+    },
+    "sdk": {
+      "const": "python-stdlib-jsonrpc/1"
+    },
+    "version": {
+      "const": "1.0"
+    }
+  },
+  "required": [
+    "apiVersion",
+    "version",
+    "profile",
+    "network",
+    "sdk",
+    "policy",
+    "evaluationAt",
+    "observations"
+  ],
+  "title": "ethereum-mainnet-observation-v1",
+  "type": "object"
+}
