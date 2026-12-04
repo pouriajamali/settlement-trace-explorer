@@ -1,5 +1,12 @@
 # Settlement Trace Explorer
 
+Author / Maintainer: **[Pouria Jamali](https://github.com/pouriajamali)**.
+
+[CMP06 signed-receipt consumer](docs/cmp06-consumer.md) adds an
+explicit API2 envelope which actually invokes the pinned G6 Ed25519 verifier.
+Signature/context/output binding remain separate from execution, quality,
+spending authorization and settlement. Existing synthetic profiles are preserved.
+
 Replay native observations with separately bound service evidence and synthetic
 LAB accounting. Route success, asset receipt, attestation availability, service
 outcome and a journal effect remain separate claims. No wallet or sender.

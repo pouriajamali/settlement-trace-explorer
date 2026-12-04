@@ -49,6 +49,7 @@ def capture(endpoint_names):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--journal-cli',default=str(ROOT/'artifacts/package/TraceCli.dll'));p.add_argument('--prepared',default=str(ROOT/'.local/dependencies/ledger-prepared'))
+    p.add_argument('--cmp06-policy',help='Operator-owned pinned trust/full expected context, never read from the trace')
     sub=p.add_subparsers(dest='cmd',required=True)
     a=sub.add_parser('replay');a.add_argument('input');a.add_argument('--html')
     a=sub.add_parser('capture-rpc');a.add_argument('output');a.add_argument('--endpoints',default='publicnode,cloudflare')
@@ -69,7 +70,7 @@ def main():
     elif a.cmd=='lab':result=lab_run(read(a.input),Budget(a.store,NativeLab(a.journal_cli,a.prepared)))
     else:
         t=read(a.input)
-        result=unified_replay(t,a.journal_cli)
+        result=unified_replay(t,a.journal_cli,cmp06_policy=read(a.cmp06_policy) if a.cmp06_policy else None)
     if getattr(a,'html',None):
         with Path(a.html).open('x',encoding='utf-8',newline='\n') as f:f.write(e.to_html(result))
     print(json.dumps(result,indent=2,ensure_ascii=True));return 0

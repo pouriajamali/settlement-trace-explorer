@@ -4,8 +4,15 @@ import subprocess
 from . import evidence_profiles as e
 from .lab_flow import run as run_lab
 
-def replay(trace,legacy_cli):
+def replay(trace,legacy_cli,*,cmp06_policy=None):
     e.require(isinstance(trace,dict),'SHAPE')
+    if trace.get('kind')=='cmp06-service-trace':
+        e.require(len(e.canonical(trace).encode())<=e.LIMIT,'INPUT_LIMIT')
+        e.fields(trace,'apiVersion kind trace serviceEvidence');e.require(trace['apiVersion']=='2.0','PROFILE')
+        from .cmp06 import assess
+        original=replay(dict(apiVersion='2.0',kind='legacy-lifi',trace=trace['trace']),legacy_cli)
+        signed=assess(trace['trace'],original['result'],trace['serviceEvidence'],cmp06_policy)
+        return dict(apiVersion='2.0',kind='cmp06-service-trace-result',result=original['result'],conformance=original['conformance'],signedService=signed,original=trace)
     if trace.get('kind')!='legacy-lifi':return e.replay(trace)
     e.fields(trace,'apiVersion kind trace');e.require(trace['apiVersion']=='2.0','PROFILE')
     raw=json.dumps(trace['trace']).encode();e.require(len(raw)<=e.LIMIT,'INPUT_LIMIT')
