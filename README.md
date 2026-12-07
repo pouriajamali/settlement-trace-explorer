@@ -2,6 +2,30 @@
 
 Author / Maintainer: **[Pouria Jamali](https://github.com/pouriajamali)**.
 
+## See the synthetic example first — no installation
+
+[**Open/download the HTML example**](demo/index.html) · [Readable result](demo/result.json) · [Original synthetic input](demo/trace.json)
+
+Download the repository ZIP, extract it, and open `demo/index.html` in your browser.
+On GitHub the HTML link shows source: use **Download raw file**, save as
+`index.html`, then open it locally. The single file needs no server, SDK, Python,
+Node, account or network connection. There are no payment controls.
+
+| Field in this example | Expected value | What it establishes |
+|---|---|---|
+| Route (provider) | `completed` | Provider reports the route completed |
+| Delivery (provider) | `reportedAtLeastMinimum` | Provider reports the matching asset/chain/amount; receipt is not independently confirmed |
+| On-chain truth | `notVerified` | G2 has not verified asset receipt or chain finality |
+| Service (declaration) | `reportedFailed` | Service failure is visible separately from the completed route |
+
+Both route and delivery cite `provider-0`; neither is a chain receipt verifier.
+`resend=notAuthorized` and `ledger=notIntegrated` in this observation example.
+These labels describe this fixture, not the separate LAB or signed-receipt profiles.
+
+[**Reproduce this output with the CLI, or try CMP06**](docs/quickstart.md)
+explains the different prerequisites and expected outputs. The prebuilt HTML can
+be read first without installing any of them.
+
 [CMP06 signed-receipt consumer](docs/cmp06-consumer.md) adds an
 explicit API2 envelope which actually invokes the pinned G6 Ed25519 verifier.
 Signature/context/output binding remain separate from execution, quality,
