@@ -1,6 +1,30 @@
 # Settlement Trace Explorer
 
+**A completed route is only one part of the story.** Replay transfer observations,
+reported asset delivery and request-bound service evidence as separate claims,
+with the original payloads and evidence IDs still visible.
+
 Author / Maintainer: **[Pouria Jamali](https://github.com/pouriajamali)**.
+
+[**Quickstart**](docs/quickstart.md) · [**Offline HTML demo**](demo/index.html) · [**Current source ZIP**](https://github.com/pouriajamali/settlement-trace-explorer/archive/refs/heads/main.zip)
+
+![Synthetic Settlement Trace Explorer result: route completed and asset delivery reportedAtLeastMinimum both cite provider-0, service reportedFailed cites service-1, and on-chain receipt remains notVerified.](docs/images/evidence-trace.svg)
+
+*Diagram of the existing [demo result](demo/result.json), not a live transfer.
+Original project illustration by Pouria Jamali, MIT.*
+
+## Why use it?
+
+An integration can report success while asset receipt is unverified or the
+service has failed. A single success flag hides that distinction. This project
+makes each claim, its evidence and its trust boundary inspectable:
+
+- **Diagnose ambiguity:** keep unknown, partial, refunded and timed-out observations visible.
+- **Replay the evidence:** CLI and offline viewer expose the same result and native input.
+- **Check boundaries:** compare RPC observations, inspect signed-output binding, or exercise the separate synthetic LAB recovery profile.
+
+Start with the no-install example below; use the linked Quickstart when you want
+to rebuild it. No wallet or live transfer is needed.
 
 ## See the synthetic example first — no installation
 
@@ -35,8 +59,11 @@ Replay native observations with separately bound service evidence and synthetic
 LAB accounting. Route success, asset receipt, attestation availability, service
 outcome and a journal effect remain separate claims. No wallet or sender.
 
-Version0.2.0-preview.1 provides the existing C#/.NET10 trace1.0 API and Python2.0
+The source preview, version **0.2.0-preview.1**, provides the existing C#/.NET10 trace1.0 API and Python2.0
 runner/CLI, a shared-result offline viewer and durable evidence recorder.
+The source ZIP above is the current repository source; it is not a tagged
+release or a self-contained runtime download. Pinned optional dependencies and
+their versions are documented in the Quickstart.
 
 | Profile | Tested scope |
 |---|---|
@@ -99,6 +126,29 @@ Consumer packages are prepared for G4, G3 and G6. Producer tests do not establis
 their owner-side adoption or independent external usage. No customer demand,
 commercial readiness, AI benefit or production security is inferred. P6 external
 use/diagnosis-time and consumer acceptance remain explicit external gates.
+
+## Feedback and contributions
+
+Use [GitHub Issues](https://github.com/pouriajamali/settlement-trace-explorer/issues)
+for non-sensitive questions and reproducible bugs. Include the profile/version,
+command, expected versus actual result and a **minimal synthetic** input.
+Small documentation fixes and scoped changes can be proposed through
+[pull requests](https://github.com/pouriajamali/settlement-trace-explorer/pulls).
+Explain the change, run the relevant checks locally, preserve attribution and
+profile boundaries, and do not trigger GitHub Actions. No response-time or
+maintenance-service commitment is advertised.
+
+## Security and support boundary
+
+This is an offline source preview, not a production settlement or accounting
+service. The validated environment and dependency pins are in the
+[Quickstart](docs/quickstart.md); broader platform/security support is not claimed.
+As checked on **2026-12-10**, GitHub private vulnerability reporting is **not
+enabled** for this repository, and no verified private contact is advertised.
+Do not use public issues or pull requests for sensitive vulnerability details,
+credentials, private receipts, raw ledgers or employer material. A private
+security-reporting channel remains an explicit maintenance gap; no unverified
+email address or inactive Security advisory form is presented as a contact.
 
 MIT licensed. Original synthetic data; developed with AI assistance as independent
 public portfolio work. Model/runtime/native binaries are separate pinned public
