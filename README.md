@@ -1,5 +1,7 @@
 # Settlement Trace Explorer
 
+[Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+
 **A completed route is only one part of the story.** Replay transfer observations,
 reported asset delivery and request-bound service evidence as separate claims,
 with the original payloads and evidence IDs still visible.
@@ -143,12 +145,7 @@ maintenance-service commitment is advertised.
 This is an offline source preview, not a production settlement or accounting
 service. The validated environment and dependency pins are in the
 [Quickstart](docs/quickstart.md); broader platform/security support is not claimed.
-As checked on **2026-12-10**, GitHub private vulnerability reporting is **not
-enabled** for this repository, and no verified private contact is advertised.
-Do not use public issues or pull requests for sensitive vulnerability details,
-credentials, private receipts, raw ledgers or employer material. A private
-security-reporting channel remains an explicit maintenance gap; no unverified
-email address or inactive Security advisory form is presented as a contact.
+Use the [private reporting instructions](SECURITY.md) for security issues.
 
 MIT licensed. Original synthetic data; developed with AI assistance as independent
 public portfolio work. Model/runtime/native binaries are separate pinned public
