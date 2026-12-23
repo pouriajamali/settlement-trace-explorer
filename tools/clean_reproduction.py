@@ -17,7 +17,7 @@ def main():
     paths=subprocess.check_output(['git','ls-files','--cached','--others','--exclude-standard','-z'],cwd=ROOT).decode().split('\0')
     paths=sorted(set(p for p in paths if p))
     allowed_roots={'adapters','contracts','demo','docs','evaluation','fixtures','profiles','src','tests','tools','.github'}
-    allowed_files={'.gitattributes','.gitignore','Directory.Build.props','global.json','NuGet.Config','LICENSE','README.md'}
+    allowed_files={'.gitattributes','.gitignore','Directory.Build.props','global.json','NuGet.Config','LICENSE','README.md','CONTRIBUTING.md','SECURITY.md'}
     payload={}
     for name in paths:
         p=PurePosixPath(name)

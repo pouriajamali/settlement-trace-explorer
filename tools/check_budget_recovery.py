@@ -117,7 +117,11 @@ def child_mode():
         def probe(actual):
             if actual==stage:
                 ack=dict(stage=actual,pid=os.getpid(),nonce=nonce)
-                (folder/'ACK').write_text(json.dumps(ack),encoding='utf8')
+                # The parent reads as soon as the marker appears. Publish only complete JSON.
+                ready=(folder/'ACK')
+                pending=ready.with_name(ready.name+'.tmp')
+                pending.write_text(json.dumps(ack),encoding='utf8')
+                pending.replace(ready)
                 deadline=time.monotonic()+30
                 while not (folder/'RELEASE').exists():
                     if time.monotonic()>deadline:raise TimeoutError('owned phase gate')

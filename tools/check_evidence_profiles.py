@@ -47,7 +47,11 @@ def child():
     t=e.loads((ROOT/'fixtures/evidence-v2/rpc-demo.json').read_bytes())
     def probe(stage):
         if stage==phase:
-            Path(marker).write_text(json.dumps(dict(pid=os.getpid(),nonce=nonce,phase=phase)))
+            # The parent reads as soon as the marker appears. Publish only complete JSON.
+            ready=Path(marker)
+            pending=ready.with_name(ready.name+'.tmp')
+            pending.write_text(json.dumps(dict(pid=os.getpid(),nonce=nonce,phase=phase)),encoding='utf8')
+            pending.replace(ready)
             while True:time.sleep(.05)
     e.Recorder(db).append(identity,t,_probe=probe)
 
