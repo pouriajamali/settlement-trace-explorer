@@ -1,0 +1,60 @@
+{
+  "traceVersion": "1.0",
+  "profile": "lifi-status-observation-v1",
+  "intent": {
+    "requestId": "demo-A",
+    "task": "echo",
+    "model": "synthetic-v1",
+    "inputDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "expectedOutputDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sourceChain": 1,
+    "destinationChain": 137,
+    "assetId": "synthetic:USD-A",
+    "decimals": 6,
+    "minimumAtomic": "1000000",
+    "chargeAtomic": "1000000"
+  },
+  "events": [
+    {
+      "id": "route-completed",
+      "kind": "provider",
+      "observedAt": "2026-11-23T10:00:00Z",
+      "native": {
+        "status": "DONE",
+        "substatus": "COMPLETED",
+        "vendorExtra": {
+          "keep": [
+            "native",
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "service-failed",
+      "kind": "service",
+      "observedAt": "2026-11-23T10:00:01Z",
+      "native": {
+        "requestId": "demo-A",
+        "task": "echo",
+        "model": "synthetic-v1",
+        "inputDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "outputDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "chargeAtomic": "1000000",
+        "destinationChain": 137,
+        "assetId": "synthetic:USD-A",
+        "decimals": 6,
+        "state": "failed",
+        "verificationType": "synthetic-declaration"
+      }
+    },
+    {
+      "id": "receipt-timeout",
+      "kind": "timeout",
+      "observedAt": "2026-11-23T10:00:02Z",
+      "native": {
+        "reason": "No independent receipt observation in this synthetic trace"
+      }
+    }
+  ]
+}

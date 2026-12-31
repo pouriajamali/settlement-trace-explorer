@@ -3,7 +3,7 @@ using SettlementTrace;
 
 try
 {
-    if (args.Length==1 && args[0]=="replay-stdin")
+    if (args.Length==1 && args[0] is "replay-stdin" or "timeline-stdin")
     {
         using var input=Console.OpenStandardInput();
         using var bounded=new MemoryStream();
@@ -14,7 +14,13 @@ try
             if(bounded.Length+count>Replay.InputLimit)throw new TraceInputException("INPUT_LIMIT");
             bounded.Write(block,0,count);
         }
-        Console.WriteLine(Replay.ToJson(Replay.Run(bounded.ToArray())));
+        Console.WriteLine(args[0]=="timeline-stdin" ? JsonSerializer.Serialize(Timeline.Run(bounded.ToArray()),Replay.Json) : Replay.ToJson(Replay.Run(bounded.ToArray())));
+        return 0;
+    }
+    if (args.Length==2 && args[0]=="timeline")
+    {
+        if(new FileInfo(args[1]).Length>Replay.InputLimit)throw new TraceInputException("INPUT_LIMIT");
+        Console.WriteLine(JsonSerializer.Serialize(Timeline.Run(File.ReadAllBytes(args[1])),Replay.Json));
         return 0;
     }
     if (args.Length==3 && args[0]=="lab-init")

@@ -43,7 +43,7 @@ def must(ok):
     if not ok:raise C.WinError(C.get_last_error())
 
 def main(worker_name='check_lab_adapter.py', output_name='lab-local'):
-    if worker_name not in ('check_lab_adapter.py','check_budget_recovery.py','check_evidence_profiles.py','evaluate_triage.py','capture_public_rpc.py','check_clean_reproduction.py','check_cmp06.py') or not output_name.replace('-','').isalnum():
+    if worker_name not in ('check_lab_adapter.py','check_budget_recovery.py','check_evidence_profiles.py','evaluate_triage.py','capture_public_rpc.py','check_clean_reproduction.py','check_cmp06.py','check_timeline.py') or not output_name.replace('-','').isalnum():
         raise RuntimeError('Owned test worker/output name required')
     output=(ROOT/'artifacts'/output_name).resolve();output.mkdir(parents=True,exist_ok=True)
     os.environ['G2_TEST_OUTPUT']=str(output)

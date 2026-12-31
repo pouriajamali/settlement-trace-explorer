@@ -84,6 +84,18 @@ def wait_file(path,p,timeout=15):
         if time.monotonic()>deadline:raise TimeoutError('owned child handshake')
         time.sleep(.01)
 
+def read_ack(path,p,timeout=15):
+    # Atomic publication prevents partial JSON; Windows can still briefly deny
+    # opening a newly renamed file. Keep the same bounded handshake deadline.
+    deadline=time.monotonic()+timeout
+    while True:
+        if p.poll() is not None:
+            out,err=p.communicate();raise AssertionError('child exited before readable handshake '+out+err)
+        try:return json.loads(path.read_text(encoding='utf8'))
+        except (FileNotFoundError,PermissionError):
+            if time.monotonic()>deadline:raise TimeoutError('owned child readable handshake')
+            time.sleep(.01)
+
 def race(b,name,items,drive=False):
     barrier=OUT/('race-'+name);barrier.mkdir()
     if drive:(barrier/'DRIVE').write_text('drive',encoding='ascii')
@@ -262,8 +274,8 @@ def main():
     late=new('late-dispatch');apply(late,'reserve','reserve','R',200)
     i=intent(late,'commit','commit','R');folder=OUT/'late-handshake';folder.mkdir();nonce=uuid.uuid4().hex
     path=folder/'intent.json';path.write_text(json.dumps(i),encoding='utf8')
-    p=child(['--late',late.root,path,'before_native',folder,nonce]);wait_file(folder/'ACK',p)
-    ack=json.loads((folder/'ACK').read_text());check('late worker phase/pid/nonce owned',ack==dict(stage='before_native',pid=p.pid,nonce=nonce))
+    p=child(['--late',late.root,path,'before_native',folder,nonce])
+    ack=read_ack(folder/'ACK',p);check('late worker phase/pid/nonce owned',ack==dict(stage='before_native',pid=p.pid,nonce=nonce))
     current=Budget(late.root,BACKEND,_clock=lambda:100000).recover('commit')
     check('new fence commits while old worker held',current['status']=='COMMITTED')
     (folder/'RELEASE').write_text('release',encoding='ascii');out,err=p.communicate(timeout=30)
@@ -286,8 +298,8 @@ def main():
         request=intent(b,'operation',op,'R',400 if op=='reserve' else (250 if op=='refund' else 0))
         folder=OUT/('crash-handshake-'+str(n));folder.mkdir();nonce=uuid.uuid4().hex
         path=folder/'intent.json';path.write_text(json.dumps(request),encoding='utf8')
-        p=child(['--crash',b.root,path,stage,folder,nonce]);wait_file(folder/'ACK',p)
-        ack=json.loads((folder/'ACK').read_text())
+        p=child(['--crash',b.root,path,stage,folder,nonce])
+        ack=read_ack(folder/'ACK',p)
         check('crash owned handshake '+str(n),ack==dict(stage=stage,pid=p.pid,nonce=nonce))
         p.kill();p.communicate(timeout=10);check('owned process killed '+str(n),p.returncode!=0)
         reopened=Budget(b.root,BACKEND,_clock=lambda:100000)

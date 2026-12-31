@@ -1,0 +1,15 @@
+{
+  "contract": "g2-timeline/1.0",
+  "productVersion": "0.3.0-preview.1",
+  "author": "Pouria Jamali",
+  "files": {
+    "contracts/timeline-v1/schema.json": "24f58d5394eeac3220fe7874af1729dc6c8da627b214cac830030a0e70c6e354",
+    "docs/timeline.md": "1b69c217391c07b6b41b1f3c6cd5d568bbf33f41791fe127a3bd7bf6cb633aaa",
+    "src/SettlementTrace/Timeline.cs": "c816f73f82cae3bd67fa9662f8229c60832eeac693442d66c07eb0e4590256b2",
+    "adapters/timeline_view.py": "60c3f9b1b1ec5ce9c3389bbccbdfabe7b39e6163f4d8ec4bf6b93297387f13a9",
+    "fixtures/timeline/cases.json": "6679b08183ce2ff14bcd6d40ded08cc73079254af52f74f62d5e06a87d9bb14b",
+    "demo/timeline/trace.json": "78ed67ac0a90513b45fb64f36c79697eb2f44bdcd7142276eab5f3e32d4509ad",
+    "demo/timeline/result.json": "4ef1fe3b1147b6c602537bd03dae4af17c5a6eb5933bd5a7e48187839bb0bf33",
+    "demo/timeline/index.html": "ebeac707541915eb421a54518affa6ac671ecde121c846098e7fbb4a9a798582"
+  }
+}

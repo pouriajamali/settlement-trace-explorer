@@ -1,0 +1,474 @@
+{
+  "timelineVersion": "1.0",
+  "traceContractVersion": "1.0",
+  "profile": "lifi-status-observation-v1",
+  "intentDigest": "c4d3ee1b3c50f348616dcd618522aa590d3e528a219878c251f44ece5a9c2fa9",
+  "traceDigest": "35906728a3892d1d862a93a86cfd9f5b41394c2d59dadb10bead8b8de2715d77",
+  "points": [
+    {
+      "index": 0,
+      "observedAt": "2026-11-23T10:00:00Z",
+      "eventRef": "event-0",
+      "duplicate": false,
+      "decisions": {
+        "route": {
+          "value": "completed",
+          "knowledge": "reported",
+          "evidenceRefs": [
+            "event-0"
+          ],
+          "gapRefs": [],
+          "reason": "Recorded profile declaration; no independent chain or execution verification."
+        },
+        "delivery": {
+          "value": "unknown",
+          "knowledge": "unknown",
+          "evidenceRefs": [
+            "event-0"
+          ],
+          "gapRefs": [
+            "gap-delivery"
+          ],
+          "reason": "Recorded profile declaration; no independent chain or execution verification."
+        },
+        "service": {
+          "value": "unknown",
+          "knowledge": "unknown",
+          "evidenceRefs": [],
+          "gapRefs": [
+            "gap-service"
+          ],
+          "reason": "Recorded profile declaration; no independent chain or execution verification."
+        },
+        "freshness": {
+          "value": "unassessed",
+          "knowledge": "unknown",
+          "evidenceRefs": [],
+          "gapRefs": [
+            "gap-freshness"
+          ],
+          "reason": "Recorded profile declaration; no independent chain or execution verification."
+        },
+        "onChainTruth": {
+          "value": "notVerified",
+          "knowledge": "unknown",
+          "evidenceRefs": [],
+          "gapRefs": [
+            "gap-chain"
+          ],
+          "reason": "Independent asset receipt is not verified by this profile."
+        },
+        "resend": {
+          "value": "notAuthorized",
+          "knowledge": "policy",
+          "evidenceRefs": [
+            "event-0"
+          ],
+          "gapRefs": [
+            "policy-resend"
+          ],
+          "reason": "Incomplete, failed or conflicting evidence cannot authorize resend."
+        }
+      }
+    },
+    {
+      "index": 1,
+      "observedAt": "2026-11-23T10:00:01Z",
+      "eventRef": "event-1",
+      "duplicate": false,
+      "decisions": {
+        "route": {
+          "value": "completed",
+          "knowledge": "reported",
+          "evidenceRefs": [
+            "event-0"
+          ],
+          "gapRefs": [],
+          "reason": "Recorded profile declaration; no independent chain or execution verification."
+        },
+        "delivery": {
+          "value": "unknown",
+          "knowledge": "unknown",
+          "evidenceRefs": [
+            "event-0"
+          ],
+          "gapRefs": [
+            "gap-delivery"
+          ],
+          "reason": "Recorded profile declaration; no independent chain or execution verification."
+        },
+        "service": {
+          "value": "reportedFailed",
+          "knowledge": "reported",
+          "evidenceRefs": [
+            "event-1"
+          ],
+          "gapRefs": [],
+          "reason": "Recorded profile declaration; no independent chain or execution verification."
+        },
+        "freshness": {
+          "value": "unassessed",
+          "knowledge": "unknown",
+          "evidenceRefs": [],
+          "gapRefs": [
+            "gap-freshness"
+          ],
+          "reason": "Recorded profile declaration; no independent chain or execution verification."
+        },
+        "onChainTruth": {
+          "value": "notVerified",
+          "knowledge": "unknown",
+          "evidenceRefs": [],
+          "gapRefs": [
+            "gap-chain"
+          ],
+          "reason": "Independent asset receipt is not verified by this profile."
+        },
+        "resend": {
+          "value": "notAuthorized",
+          "knowledge": "policy",
+          "evidenceRefs": [
+            "event-0",
+            "event-1"
+          ],
+          "gapRefs": [
+            "policy-resend"
+          ],
+          "reason": "Incomplete, failed or conflicting evidence cannot authorize resend."
+        }
+      }
+    },
+    {
+      "index": 2,
+      "observedAt": "2026-11-23T10:00:02Z",
+      "eventRef": "event-2",
+      "duplicate": false,
+      "decisions": {
+        "route": {
+          "value": "completed",
+          "knowledge": "reported",
+          "evidenceRefs": [
+            "event-0"
+          ],
+          "gapRefs": [],
+          "reason": "Recorded profile declaration; no independent chain or execution verification."
+        },
+        "delivery": {
+          "value": "unknown",
+          "knowledge": "unknown",
+          "evidenceRefs": [
+            "event-0"
+          ],
+          "gapRefs": [
+            "gap-delivery"
+          ],
+          "reason": "Recorded profile declaration; no independent chain or execution verification."
+        },
+        "service": {
+          "value": "reportedFailed",
+          "knowledge": "reported",
+          "evidenceRefs": [
+            "event-1"
+          ],
+          "gapRefs": [],
+          "reason": "Recorded profile declaration; no independent chain or execution verification."
+        },
+        "freshness": {
+          "value": "unassessed",
+          "knowledge": "unknown",
+          "evidenceRefs": [],
+          "gapRefs": [
+            "gap-freshness"
+          ],
+          "reason": "Recorded profile declaration; no independent chain or execution verification."
+        },
+        "onChainTruth": {
+          "value": "notVerified",
+          "knowledge": "unknown",
+          "evidenceRefs": [],
+          "gapRefs": [
+            "gap-chain"
+          ],
+          "reason": "Independent asset receipt is not verified by this profile."
+        },
+        "resend": {
+          "value": "notAuthorized",
+          "knowledge": "policy",
+          "evidenceRefs": [
+            "event-0",
+            "event-1",
+            "event-2"
+          ],
+          "gapRefs": [
+            "policy-resend"
+          ],
+          "reason": "Incomplete, failed or conflicting evidence cannot authorize resend."
+        }
+      }
+    }
+  ],
+  "final": {
+    "route": {
+      "value": "completed",
+      "knowledge": "reported",
+      "evidenceRefs": [
+        "event-0"
+      ],
+      "gapRefs": [],
+      "reason": "Recorded profile declaration; no independent chain or execution verification."
+    },
+    "delivery": {
+      "value": "unknown",
+      "knowledge": "unknown",
+      "evidenceRefs": [
+        "event-0"
+      ],
+      "gapRefs": [
+        "gap-delivery"
+      ],
+      "reason": "Recorded profile declaration; no independent chain or execution verification."
+    },
+    "service": {
+      "value": "reportedFailed",
+      "knowledge": "reported",
+      "evidenceRefs": [
+        "event-1"
+      ],
+      "gapRefs": [],
+      "reason": "Recorded profile declaration; no independent chain or execution verification."
+    },
+    "freshness": {
+      "value": "unassessed",
+      "knowledge": "unknown",
+      "evidenceRefs": [],
+      "gapRefs": [
+        "gap-freshness"
+      ],
+      "reason": "Recorded profile declaration; no independent chain or execution verification."
+    },
+    "onChainTruth": {
+      "value": "notVerified",
+      "knowledge": "unknown",
+      "evidenceRefs": [],
+      "gapRefs": [
+        "gap-chain"
+      ],
+      "reason": "Independent asset receipt is not verified by this profile."
+    },
+    "resend": {
+      "value": "notAuthorized",
+      "knowledge": "policy",
+      "evidenceRefs": [
+        "event-0",
+        "event-1",
+        "event-2"
+      ],
+      "gapRefs": [
+        "policy-resend"
+      ],
+      "reason": "Incomplete, failed or conflicting evidence cannot authorize resend."
+    }
+  },
+  "evidence": [
+    {
+      "ref": "event-0",
+      "eventId": "route-completed",
+      "kind": "provider",
+      "observedAt": "2026-11-23T10:00:00Z",
+      "sourcePointer": "/events/0",
+      "occurrences": [
+        0
+      ]
+    },
+    {
+      "ref": "event-1",
+      "eventId": "service-failed",
+      "kind": "service",
+      "observedAt": "2026-11-23T10:00:01Z",
+      "sourcePointer": "/events/1",
+      "occurrences": [
+        1
+      ]
+    },
+    {
+      "ref": "event-2",
+      "eventId": "receipt-timeout",
+      "kind": "timeout",
+      "observedAt": "2026-11-23T10:00:02Z",
+      "sourcePointer": "/events/2",
+      "occurrences": [
+        2
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "ref": "gap-route",
+      "explanation": "No provider observation has been recorded."
+    },
+    {
+      "ref": "gap-delivery",
+      "explanation": "No usable matching receiving report is available at this point. Absence is not proof of non-receipt."
+    },
+    {
+      "ref": "gap-service",
+      "explanation": "No bound supported service outcome is available at this point."
+    },
+    {
+      "ref": "gap-freshness",
+      "explanation": "Freshness has not been assessed by a recorded declaration."
+    },
+    {
+      "ref": "gap-chain",
+      "explanation": "This profile has no independent chain receipt or finality verifier."
+    },
+    {
+      "ref": "policy-resend",
+      "explanation": "Read-only evidence never grants sending, retry or financial authority."
+    }
+  ],
+  "resend": "notAuthorized",
+  "financialEffects": 0,
+  "legacyResult": {
+    "contractVersion": "1.0",
+    "profile": "lifi-status-observation-v1",
+    "intentDigest": "c4d3ee1b3c50f348616dcd618522aa590d3e528a219878c251f44ece5a9c2fa9",
+    "route": "completed",
+    "delivery": "unknown",
+    "service": "reportedFailed",
+    "freshness": "unassessed",
+    "ledger": "notIntegrated",
+    "onChainTruth": "notVerified",
+    "resend": "notAuthorized",
+    "duplicates": 0,
+    "evidence": {
+      "route": "route-completed",
+      "delivery": "route-completed",
+      "service": "service-failed",
+      "freshness": null
+    },
+    "diagnostics": [
+      "POLLING_TIMEOUT_NOT_FAILURE"
+    ],
+    "originalTrace": {
+      "traceVersion": "1.0",
+      "profile": "lifi-status-observation-v1",
+      "intent": {
+        "requestId": "demo-A",
+        "task": "echo",
+        "model": "synthetic-v1",
+        "inputDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "expectedOutputDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "sourceChain": 1,
+        "destinationChain": 137,
+        "assetId": "synthetic:USD-A",
+        "decimals": 6,
+        "minimumAtomic": "1000000",
+        "chargeAtomic": "1000000"
+      },
+      "events": [
+        {
+          "id": "route-completed",
+          "kind": "provider",
+          "observedAt": "2026-11-23T10:00:00Z",
+          "native": {
+            "status": "DONE",
+            "substatus": "COMPLETED",
+            "vendorExtra": {
+              "keep": [
+                "native",
+                1
+              ]
+            }
+          }
+        },
+        {
+          "id": "service-failed",
+          "kind": "service",
+          "observedAt": "2026-11-23T10:00:01Z",
+          "native": {
+            "requestId": "demo-A",
+            "task": "echo",
+            "model": "synthetic-v1",
+            "inputDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "outputDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "chargeAtomic": "1000000",
+            "destinationChain": 137,
+            "assetId": "synthetic:USD-A",
+            "decimals": 6,
+            "state": "failed",
+            "verificationType": "synthetic-declaration"
+          }
+        },
+        {
+          "id": "receipt-timeout",
+          "kind": "timeout",
+          "observedAt": "2026-11-23T10:00:02Z",
+          "native": {
+            "reason": "No independent receipt observation in this synthetic trace"
+          }
+        }
+      ]
+    }
+  },
+  "originalTrace": {
+    "traceVersion": "1.0",
+    "profile": "lifi-status-observation-v1",
+    "intent": {
+      "requestId": "demo-A",
+      "task": "echo",
+      "model": "synthetic-v1",
+      "inputDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "expectedOutputDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "sourceChain": 1,
+      "destinationChain": 137,
+      "assetId": "synthetic:USD-A",
+      "decimals": 6,
+      "minimumAtomic": "1000000",
+      "chargeAtomic": "1000000"
+    },
+    "events": [
+      {
+        "id": "route-completed",
+        "kind": "provider",
+        "observedAt": "2026-11-23T10:00:00Z",
+        "native": {
+          "status": "DONE",
+          "substatus": "COMPLETED",
+          "vendorExtra": {
+            "keep": [
+              "native",
+              1
+            ]
+          }
+        }
+      },
+      {
+        "id": "service-failed",
+        "kind": "service",
+        "observedAt": "2026-11-23T10:00:01Z",
+        "native": {
+          "requestId": "demo-A",
+          "task": "echo",
+          "model": "synthetic-v1",
+          "inputDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "outputDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "chargeAtomic": "1000000",
+          "destinationChain": 137,
+          "assetId": "synthetic:USD-A",
+          "decimals": 6,
+          "state": "failed",
+          "verificationType": "synthetic-declaration"
+        }
+      },
+      {
+        "id": "receipt-timeout",
+        "kind": "timeout",
+        "observedAt": "2026-11-23T10:00:02Z",
+        "native": {
+          "reason": "No independent receipt observation in this synthetic trace"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/pouriajamali/settlement-trace-explorer/contracts/timeline-v1/schema.json",
+  "title": "Settlement Trace Explorer Timeline1.0 result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["timelineVersion", "traceContractVersion", "profile", "intentDigest", "traceDigest", "points", "final", "evidence", "gaps", "resend", "financialEffects", "legacyResult", "originalTrace"],
+  "properties": {
+    "timelineVersion": {"const": "1.0"},
+    "traceContractVersion": {"const": "1.0"},
+    "profile": {"const": "lifi-status-observation-v1"},
+    "intentDigest": {"$ref": "#/$defs/digest"},
+    "traceDigest": {"$ref": "#/$defs/digest"},
+    "resend": {"const": "notAuthorized"},
+    "financialEffects": {"const": 0},
+    "points": {"type": "array", "maxItems": 256, "items": {"$ref": "#/$defs/point"}},
+    "final": {"$ref": "#/$defs/decisions"},
+    "evidence": {"type": "array", "maxItems": 256, "items": {"$ref": "#/$defs/evidence"}},
+    "gaps": {"type": "array", "minItems": 6, "maxItems": 6, "items": {"type": "object", "additionalProperties": false, "required": ["ref", "explanation"], "properties": {"ref": {"$ref": "#/$defs/gapRef"}, "explanation": {"type": "string"}}}},
+    "legacyResult": {"type": "object", "description": "Unmodified trace1.0 Replay.Run result; see docs/contract-v1.md."},
+    "originalTrace": {"type": "object", "description": "Unmodified validated trace1.0 input, including every event occurrence."}
+  },
+  "$defs": {
+    "digest": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "eventRef": {"type": "string", "pattern": "^event-(0|[1-9][0-9]{0,2})$"},
+    "gapRef": {"enum": ["gap-route", "gap-delivery", "gap-service", "gap-freshness", "gap-chain", "policy-resend"]},
+    "decision": {
+      "type": "object", "additionalProperties": false,
+      "required": ["value", "knowledge", "evidenceRefs", "gapRefs", "reason"],
+      "properties": {
+        "value": {"type": "string"}, "knowledge": {"enum": ["unknown", "reported", "conflicting", "policy"]},
+        "evidenceRefs": {"type": "array", "maxItems": 256, "uniqueItems": true, "items": {"$ref": "#/$defs/eventRef"}},
+        "gapRefs": {"type": "array", "maxItems": 6, "uniqueItems": true, "items": {"$ref": "#/$defs/gapRef"}},
+        "reason": {"type": "string"}
+      },
+      "anyOf": [{"properties": {"evidenceRefs": {"minItems": 1}}}, {"properties": {"gapRefs": {"minItems": 1}}}]
+    },
+    "decisions": {
+      "type": "object", "additionalProperties": false,
+      "required": ["route", "delivery", "service", "freshness", "onChainTruth", "resend"],
+      "properties": {"route": {"$ref": "#/$defs/decision"}, "delivery": {"$ref": "#/$defs/decision"}, "service": {"$ref": "#/$defs/decision"}, "freshness": {"$ref": "#/$defs/decision"}, "onChainTruth": {"$ref": "#/$defs/decision"}, "resend": {"$ref": "#/$defs/decision"}}
+    },
+    "point": {
+      "type": "object", "additionalProperties": false, "required": ["index", "observedAt", "eventRef", "duplicate", "decisions"],
+      "properties": {"index": {"type": "integer", "minimum": 0, "maximum": 255}, "observedAt": {"type": "string"}, "eventRef": {"$ref": "#/$defs/eventRef"}, "duplicate": {"type": "boolean"}, "decisions": {"$ref": "#/$defs/decisions"}}
+    },
+    "evidence": {
+      "type": "object", "additionalProperties": false, "required": ["ref", "eventId", "kind", "observedAt", "sourcePointer", "occurrences"],
+      "properties": {"ref": {"$ref": "#/$defs/eventRef"}, "eventId": {"type": "string"}, "kind": {"enum": ["provider", "service", "freshness", "timeout"]}, "observedAt": {"type": "string"}, "sourcePointer": {"type": "string", "pattern": "^/events/(0|[1-9][0-9]{0,2})$"}, "occurrences": {"type": "array", "minItems": 1, "maxItems": 256, "uniqueItems": true, "items": {"type": "integer", "minimum": 0, "maximum": 255}}}
+    }
+  }
+}

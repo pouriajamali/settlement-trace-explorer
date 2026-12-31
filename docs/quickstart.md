@@ -5,6 +5,14 @@ existing copyright, notices and profile contracts apply unchanged.
 
 ## Read without installing anything
 
+For the clickable comparison, open [demo/timeline/index.html](../demo/timeline/index.html)
+locally. Route completion at 10:00:00, service failure at 10:00:01 and a receipt
+timeout at 10:00:02 are separate observations. The final delivery is `unknown`,
+independent chain receipt is `notVerified`, and resend is `notAuthorized`.
+Each decision links to its original event or an explicit evidence gap. The
+[JSON result](../demo/timeline/result.json) and [contract/upgrade guide](timeline.md)
+are available offline too. No installation or server is needed for the HTML.
+
 Open [demo/index.html](../demo/index.html) from an extracted repository ZIP in a
 browser. If viewing GitHub, **Download raw file** first and save the `.html`
 extension; the GitHub source view does not execute HTML. This self-contained
@@ -48,6 +56,8 @@ $env:NUGET_PACKAGES = Join-Path $PWD '.local/nuget'
 $env:TEMP = Join-Path $PWD '.local/tmp'
 $env:TMP = $env:TEMP
 $env:DOTNET_CLI_TELEMETRY_OPTOUT = '1'
+$env:DOTNET_GENERATE_ASPNET_CERTIFICATE = 'false'
+$env:DOTNET_ADD_GLOBAL_TOOLS_TO_PATH = 'false'
 dotnet publish src/TraceCli -c Release --no-self-contained -p:UseAppHost=false -o artifacts/package
 dotnet artifacts/package/TraceCli.dll replay demo/trace.json --html artifacts/replayed.html
 ```
@@ -60,9 +70,17 @@ interpreted, including a reported service failure, not financial success.
 Optional API2 wrapper (after installing Python):
 
 ```powershell
+python tools/evidence_cli.py timeline demo/timeline/trace.json --html artifacts/timeline.html > artifacts/timeline.json
 python tools/evidence_cli.py migrate-v1 demo/trace.json artifacts/wrapped.json
 python tools/evidence_cli.py replay artifacts/wrapped.json --html artifacts/wrapped.html
 ```
+
+Open `artifacts/timeline.html` and follow the evidence links. The timeline JSON
+matches `demo/timeline/result.json` as data. Timeline input is the original
+trace1.0 object, not an API2 envelope; existing `replay` semantics stay unchanged.
+Exit0 means a valid report, including unknown/conflicting/failed outcomes. Exit2
+rejects invalid input; exit5 reports I/O or execution uncertainty and grants no
+authority. A pre-existing HTML file is refused, so use fresh output paths.
 
 The same six values are under `result`; the wrapper retains trace1.0 and its
 profile. See [contract1.0](contract-v1.md) and [API2/profile contracts](../contracts/evidence-v2/README.md).

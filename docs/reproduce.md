@@ -23,7 +23,7 @@ remain there. Standard-library code needs no pip installation.
 4. Place the verified native extraction at .local/dependencies/ledger-prepared.
    `python -c "from tools.run_lab_checks_windows import main; main('check_evidence_profiles.py','evidence-fresh01')"`.
 5. Original regression: `dotnet run --project tests/TraceChecks -c Release -- fixtures/cases.json artifacts`
-   followed by `python tools/check_cli.py`. Existing LAB54 and budget233 suites use
+   followed by `python tools/check_cli.py`. Current LAB54 and budget232 suites use
    the same bounded launcher with check_lab_adapter.py/check_budget_recovery.py and
    fresh output names. Old wire28/CSharp43 checks need the matching accepted store
    transcript; do not claim a newly initialized store matches an old random store ID.
@@ -37,6 +37,11 @@ evidence suite in a fresh owned snapshot, using a byte-verified copy of the
 already verified native dependency. This proves source/build/adapter behavior
 from a fresh project directory, not clean OS installation or third-party usage.
 Output suffixes must be fresh; preserve failed attempts and evidence.
+Use a short suffix such as `r1` on Windows when the checkout itself has a long
+path, so native dependency license filenames remain below the host path limit.
+Version0.3.0-preview.1 runs build, timeline and related regression components in
+seven sequential owned Jobs. Each retains the same two-CPU/2GiB/32-process/
+180-second limits; the entire pipeline is not a single 180-second operation.
 
 Optional model instructions and measured limits are in docs/evaluation.md.
 Optional RPC capture uses eight free read calls; it is not required by offline

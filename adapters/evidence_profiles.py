@@ -234,6 +234,9 @@ def replay(t):
     raise EvidenceError('PROFILE')
 
 def to_html(result):
+    if result.get('timelineVersion')=='1.0':
+        from .timeline_view import to_html as timeline_html
+        return timeline_html(result)
     escaped=html.escape(json.dumps(result,indent=2,ensure_ascii=True))
     return ('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
       '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'">'

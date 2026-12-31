@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 440" role="img" aria-labelledby="title desc">
+<title id="title">One timeline, separate settlement claims</title>
+<desc id="desc">Synthetic observations: route completed at 10:00:00, service failed at 10:00:01, receipt timeout at 10:00:02. Asset receipt remains unknown. No resend authority.</desc>
+<rect width="1100" height="440" rx="18" fill="#101923"/>
+<g font-family="system-ui,sans-serif" fill="#e7eef5">
+<text x="40" y="54" font-size="29" font-weight="700">One timeline. Separate claims.</text>
+<text x="40" y="87" font-size="17" fill="#b9cad8">Synthetic offline observations · decision → original event or explicit evidence gap</text>
+<path d="M90 153H1000" stroke="#8ad6bd" stroke-width="4"/>
+<g fill="#8ad6bd"><circle cx="90" cy="153" r="8"/><circle cx="440" cy="153" r="8"/><circle cx="790" cy="153" r="8"/></g>
+<text x="60" y="132" font-size="18">10:00:00 UTC</text><text x="410" y="132" font-size="18">10:00:01 UTC</text><text x="760" y="132" font-size="18">10:00:02 UTC</text>
+<g font-size="20" font-weight="600"><text x="60" y="199">Route: completed</text><text x="410" y="199">Service: reportedFailed</text><text x="760" y="199">Receipt: timeout</text></g>
+<g font-size="17" fill="#b9cad8"><text x="60" y="232">Provider event-0</text><text x="410" y="232">Declaration event-1</text><text x="760" y="232">Observation event-2</text><text x="60" y="260">No receiving fields</text><text x="410" y="260">Route still completed</text><text x="760" y="260">No non-receipt proof</text></g>
+<rect x="40" y="300" width="1020" height="95" rx="10" fill="#172635"/>
+<text x="60" y="334" font-size="20" fill="#8ad6bd">Delivery: unknown · On-chain receipt: notVerified · Resend: notAuthorized</text>
+<text x="60" y="365" font-size="17" fill="#b9cad8">Click each decision in the HTML demo to inspect its evidence. Zero financial effects.</text>
+<text x="40" y="424" font-size="14" fill="#b9cad8">Settlement Trace Explorer · Pouria Jamali · Original project diagram, MIT</text>
+</g></svg>

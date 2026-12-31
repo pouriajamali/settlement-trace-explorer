@@ -8,12 +8,32 @@ with the original payloads and evidence IDs still visible.
 
 Author / Maintainer: **[Pouria Jamali](https://github.com/pouriajamali)**.
 
-[**Quickstart**](docs/quickstart.md) · [**Offline HTML demo**](demo/index.html) · [**Current source ZIP**](https://github.com/pouriajamali/settlement-trace-explorer/archive/refs/heads/main.zip)
+[**Quickstart**](docs/quickstart.md) · [**Clickable timeline demo**](demo/timeline/index.html) · [**v0.3.0-preview.1 source and SHA256**](https://github.com/pouriajamali/settlement-trace-explorer/releases/tag/v0.3.0-preview.1)
 
-![Synthetic Settlement Trace Explorer result: route completed and asset delivery reportedAtLeastMinimum both cite provider-0, service reportedFailed cites service-1, and on-chain receipt remains notVerified.](docs/images/evidence-trace.svg)
+![A synthetic observation timeline: route completed at 10:00:00, service reportedFailed at 10:00:01, and a receipt timeout at 10:00:02. Asset receipt remains unknown and resend is notAuthorized. Each decision links to its evidence or an explicit gap.](docs/images/timeline.svg)
 
-*Diagram of the existing [demo result](demo/result.json), not a live transfer.
+*Diagram of the [timeline result](demo/timeline/result.json), not a live transfer.
 Original project illustration by Pouria Jamali, MIT.*
+
+## Compare the claims on one timeline
+
+Open [demo/timeline/index.html](demo/timeline/index.html) locally from the source
+ZIP. Click a decision's `event-N` link to inspect the original event, observation
+time and JSON pointer. A `gap-…` link explains evidence that was never established.
+The [JSON result](demo/timeline/result.json) and [synthetic input](demo/timeline/trace.json)
+contain the same timeline without requiring a browser.
+
+| Observation time (UTC) | New observation | Separate conclusion |
+|---|---|---|
+| 10:00:00 | Provider says the route completed | `route=completed`; receiving report missing |
+| 10:00:01 | Bound synthetic service declaration says failed | `service=reportedFailed`; route stays completed |
+| 10:00:02 | Receipt observation times out | `delivery=unknown`; independent receipt `notVerified` |
+
+Every decision links to its own evidence or an explicit missing-evidence/policy
+entry. Conflicting reports remain visible with `knowledge=conflicting` and
+`value=unknown`; later reports do not silently resolve them. Incomplete reports,
+timeouts and failures always retain `resend=notAuthorized`, with zero financial
+effects. See the [timeline contract and upgrade guide](docs/timeline.md).
 
 ## Why use it?
 
@@ -28,7 +48,7 @@ makes each claim, its evidence and its trust boundary inspectable:
 Start with the no-install example below; use the linked Quickstart when you want
 to rebuild it. No wallet or live transfer is needed.
 
-## See the synthetic example first — no installation
+## Original comparison example — no installation
 
 [**Open/download the HTML example**](demo/index.html) · [Readable result](demo/result.json) · [Original synthetic input](demo/trace.json)
 
@@ -61,10 +81,10 @@ Replay native observations with separately bound service evidence and synthetic
 LAB accounting. Route success, asset receipt, attestation availability, service
 outcome and a journal effect remain separate claims. No wallet or sender.
 
-The source preview, version **0.2.0-preview.1**, provides the existing C#/.NET10 trace1.0 API and Python2.0
+The source preview, version **0.3.0-preview.1**, adds Timeline1.0 while preserving the existing C#/.NET10 trace1.0 API and Python2.0
 runner/CLI, a shared-result offline viewer and durable evidence recorder.
-The source ZIP above is the current repository source; it is not a tagged
-release or a self-contained runtime download. Pinned optional dependencies and
+The signed release includes the current product source and SHA256 checksums;
+it is a source preview, not a self-contained runtime download. Pinned optional dependencies and
 their versions are documented in the Quickstart.
 
 | Profile | Tested scope |

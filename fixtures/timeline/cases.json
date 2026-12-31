@@ -1,0 +1,1054 @@
+{
+  "schema": "g2-timeline-literal-oracle/1.0",
+  "cases": [
+    {
+      "name": "completed-missing-receipt-service-failed",
+      "trace": {
+        "traceVersion": "1.0",
+        "profile": "lifi-status-observation-v1",
+        "intent": {
+          "requestId": "demo-A",
+          "task": "echo",
+          "model": "synthetic-v1",
+          "inputDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "expectedOutputDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "sourceChain": 1,
+          "destinationChain": 137,
+          "assetId": "synthetic:USD-A",
+          "decimals": 6,
+          "minimumAtomic": "1000000",
+          "chargeAtomic": "1000000"
+        },
+        "events": [
+          {
+            "id": "route-completed",
+            "kind": "provider",
+            "observedAt": "2026-11-23T10:00:00Z",
+            "native": {
+              "status": "DONE",
+              "substatus": "COMPLETED",
+              "vendorExtra": {
+                "keep": [
+                  "native",
+                  1
+                ]
+              }
+            }
+          },
+          {
+            "id": "service-failed",
+            "kind": "service",
+            "observedAt": "2026-11-23T10:00:01Z",
+            "native": {
+              "requestId": "demo-A",
+              "task": "echo",
+              "model": "synthetic-v1",
+              "inputDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "outputDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "chargeAtomic": "1000000",
+              "destinationChain": 137,
+              "assetId": "synthetic:USD-A",
+              "decimals": 6,
+              "state": "failed",
+              "verificationType": "synthetic-declaration"
+            }
+          },
+          {
+            "id": "receipt-timeout",
+            "kind": "timeout",
+            "observedAt": "2026-11-23T10:00:02Z",
+            "native": {
+              "reason": "No independent receipt observation in this synthetic trace"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "route": "completed",
+        "delivery": "unknown",
+        "service": "reportedFailed",
+        "onChainTruth": "notVerified",
+        "knowledge": {},
+        "refs": {
+          "route": [
+            "event-0"
+          ],
+          "delivery": [
+            "event-0"
+          ],
+          "service": [
+            "event-1"
+          ]
+        },
+        "gaps": {
+          "delivery": [
+            "gap-delivery"
+          ],
+          "onChainTruth": [
+            "gap-chain"
+          ]
+        }
+      }
+    },
+    {
+      "name": "conflicting-terminal-reports",
+      "trace": {
+        "traceVersion": "1.0",
+        "profile": "lifi-status-observation-v1",
+        "intent": {
+          "requestId": "demo-A",
+          "task": "echo",
+          "model": "synthetic-v1",
+          "inputDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "expectedOutputDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "sourceChain": 1,
+          "destinationChain": 137,
+          "assetId": "synthetic:USD-A",
+          "decimals": 6,
+          "minimumAtomic": "1000000",
+          "chargeAtomic": "1000000"
+        },
+        "events": [
+          {
+            "id": "route-completed",
+            "kind": "provider",
+            "observedAt": "2026-11-23T10:00:00Z",
+            "native": {
+              "status": "DONE",
+              "substatus": "COMPLETED",
+              "vendorExtra": {
+                "keep": [
+                  "native",
+                  1
+                ]
+              }
+            }
+          },
+          {
+            "id": "service-failed",
+            "kind": "service",
+            "observedAt": "2026-11-23T10:00:01Z",
+            "native": {
+              "requestId": "demo-A",
+              "task": "echo",
+              "model": "synthetic-v1",
+              "inputDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "outputDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "chargeAtomic": "1000000",
+              "destinationChain": 137,
+              "assetId": "synthetic:USD-A",
+              "decimals": 6,
+              "state": "failed",
+              "verificationType": "synthetic-declaration"
+            }
+          },
+          {
+            "id": "receipt-timeout",
+            "kind": "timeout",
+            "observedAt": "2026-11-23T10:00:02Z",
+            "native": {
+              "reason": "No independent receipt observation in this synthetic trace"
+            }
+          },
+          {
+            "id": "route-failed",
+            "kind": "provider",
+            "observedAt": "2026-11-23T10:00:03Z",
+            "native": {
+              "status": "FAILED",
+              "substatus": "OUT_OF_GAS",
+              "vendorExtra": {
+                "keep": [
+                  "native",
+                  1
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "expected": {
+        "route": "unknown",
+        "delivery": "unknown",
+        "service": "reportedFailed",
+        "onChainTruth": "notVerified",
+        "knowledge": {
+          "route": "conflicting"
+        },
+        "refs": {
+          "route": [
+            "event-0",
+            "event-3"
+          ]
+        },
+        "gaps": {
+          "delivery": [
+            "gap-delivery"
+          ]
+        }
+      }
+    },
+    {
+      "name": "exact-duplicate",
+      "trace": {
+        "traceVersion": "1.0",
+        "profile": "lifi-status-observation-v1",
+        "intent": {
+          "requestId": "demo-A",
+          "task": "echo",
+          "model": "synthetic-v1",
+          "inputDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "expectedOutputDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "sourceChain": 1,
+          "destinationChain": 137,
+          "assetId": "synthetic:USD-A",
+          "decimals": 6,
+          "minimumAtomic": "1000000",
+          "chargeAtomic": "1000000"
+        },
+        "events": [
+          {
+            "id": "route-completed",
+            "kind": "provider",
+            "observedAt": "2026-11-23T10:00:00Z",
+            "native": {
+              "status": "DONE",
+              "substatus": "COMPLETED",
+              "vendorExtra": {
+                "keep": [
+                  "native",
+                  1
+                ]
+              }
+            }
+          },
+          {
+            "id": "service-failed",
+            "kind": "service",
+            "observedAt": "2026-11-23T10:00:01Z",
+            "native": {
+              "requestId": "demo-A",
+              "task": "echo",
+              "model": "synthetic-v1",
+              "inputDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "outputDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "chargeAtomic": "1000000",
+              "destinationChain": 137,
+              "assetId": "synthetic:USD-A",
+              "decimals": 6,
+              "state": "failed",
+              "verificationType": "synthetic-declaration"
+            }
+          },
+          {
+            "id": "receipt-timeout",
+            "kind": "timeout",
+            "observedAt": "2026-11-23T10:00:02Z",
+            "native": {
+              "reason": "No independent receipt observation in this synthetic trace"
+            }
+          },
+          {
+            "id": "route-completed",
+            "kind": "provider",
+            "observedAt": "2026-11-23T10:00:00Z",
+            "native": {
+              "status": "DONE",
+              "substatus": "COMPLETED",
+              "vendorExtra": {
+                "keep": [
+                  "native",
+                  1
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "expected": {
+        "route": "completed",
+        "delivery": "unknown",
+        "service": "reportedFailed",
+        "onChainTruth": "notVerified",
+        "knowledge": {},
+        "refs": {
+          "route": [
+            "event-0"
+          ],
+          "delivery": [
+            "event-0"
+          ],
+          "service": [
+            "event-1"
+          ]
+        },
+        "gaps": {
+          "delivery": [
+            "gap-delivery"
+          ],
+          "onChainTruth": [
+            "gap-chain"
+          ]
+        }
+      }
+    },
+    {
+      "name": "empty-trace",
+      "trace": {
+        "traceVersion": "1.0",
+        "profile": "lifi-status-observation-v1",
+        "intent": {
+          "requestId": "demo-A",
+          "task": "echo",
+          "model": "synthetic-v1",
+          "inputDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "expectedOutputDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "sourceChain": 1,
+          "destinationChain": 137,
+          "assetId": "synthetic:USD-A",
+          "decimals": 6,
+          "minimumAtomic": "1000000",
+          "chargeAtomic": "1000000"
+        },
+        "events": []
+      },
+      "expected": {
+        "route": "unknown",
+        "delivery": "unknown",
+        "service": "unknown",
+        "onChainTruth": "notVerified",
+        "knowledge": {},
+        "refs": {
+          "route": [],
+          "service": []
+        },
+        "gaps": {
+          "route": [
+            "gap-route"
+          ],
+          "delivery": [
+            "gap-delivery"
+          ],
+          "service": [
+            "gap-service"
+          ]
+        }
+      }
+    },
+    {
+      "name": "unknown-enums",
+      "trace": {
+        "traceVersion": "1.0",
+        "profile": "lifi-status-observation-v1",
+        "intent": {
+          "requestId": "demo-A",
+          "task": "echo",
+          "model": "synthetic-v1",
+          "inputDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "expectedOutputDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "sourceChain": 1,
+          "destinationChain": 137,
+          "assetId": "synthetic:USD-A",
+          "decimals": 6,
+          "minimumAtomic": "1000000",
+          "chargeAtomic": "1000000"
+        },
+        "events": [
+          {
+            "id": "route-completed",
+            "kind": "provider",
+            "observedAt": "2026-11-23T10:00:00Z",
+            "native": {
+              "status": "FUTURE_NATIVE",
+              "substatus": "FUTURE_ENUM",
+              "vendorExtra": {
+                "keep": [
+                  "native",
+                  1
+                ]
+              }
+            }
+          },
+          {
+            "id": "service-failed",
+            "kind": "service",
+            "observedAt": "2026-11-23T10:00:01Z",
+            "native": {
+              "requestId": "demo-A",
+              "task": "echo",
+              "model": "synthetic-v1",
+              "inputDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "outputDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "chargeAtomic": "1000000",
+              "destinationChain": 137,
+              "assetId": "synthetic:USD-A",
+              "decimals": 6,
+              "state": "failed",
+              "verificationType": "synthetic-declaration"
+            }
+          },
+          {
+            "id": "receipt-timeout",
+            "kind": "timeout",
+            "observedAt": "2026-11-23T10:00:02Z",
+            "native": {
+              "reason": "No independent receipt observation in this synthetic trace"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "route": "unknown",
+        "delivery": "unknown",
+        "service": "reportedFailed",
+        "onChainTruth": "notVerified",
+        "knowledge": {},
+        "refs": {
+          "route": [
+            "event-0"
+          ]
+        },
+        "gaps": {
+          "delivery": [
+            "gap-delivery"
+          ]
+        }
+      }
+    },
+    {
+      "name": "original-receiving-report",
+      "trace": {
+        "traceVersion": "1.0",
+        "profile": "lifi-status-observation-v1",
+        "intent": {
+          "requestId": "demo-A",
+          "task": "echo",
+          "model": "synthetic-v1",
+          "inputDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "expectedOutputDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "sourceChain": 1,
+          "destinationChain": 137,
+          "assetId": "synthetic:USD-A",
+          "decimals": 6,
+          "minimumAtomic": "1000000",
+          "chargeAtomic": "1000000"
+        },
+        "events": [
+          {
+            "id": "provider-0",
+            "kind": "provider",
+            "observedAt": "2026-11-23T10:00:00Z",
+            "native": {
+              "status": "DONE",
+              "substatus": "COMPLETED",
+              "receiving": {
+                "amount": "1000000",
+                "chainId": 137,
+                "token": {
+                  "address": "synthetic:USD-A",
+                  "decimals": 6
+                }
+              },
+              "vendorExtra": {
+                "keep": [
+                  "native",
+                  1
+                ]
+              }
+            }
+          },
+          {
+            "id": "service-1",
+            "kind": "service",
+            "observedAt": "2026-11-23T10:00:01Z",
+            "native": {
+              "requestId": "demo-A",
+              "task": "echo",
+              "model": "synthetic-v1",
+              "inputDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "outputDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "chargeAtomic": "1000000",
+              "destinationChain": 137,
+              "assetId": "synthetic:USD-A",
+              "decimals": 6,
+              "state": "failed",
+              "verificationType": "synthetic-declaration"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "route": "completed",
+        "delivery": "reportedAtLeastMinimum",
+        "service": "reportedFailed",
+        "onChainTruth": "notVerified",
+        "knowledge": {},
+        "refs": {
+          "route": [
+            "event-0"
+          ],
+          "delivery": [
+            "event-0"
+          ],
+          "service": [
+            "event-1"
+          ]
+        },
+        "gaps": {
+          "onChainTruth": [
+            "gap-chain"
+          ]
+        }
+      }
+    },
+    {
+      "name": "stale-receiving-report",
+      "trace": {
+        "traceVersion": "1.0",
+        "profile": "lifi-status-observation-v1",
+        "intent": {
+          "requestId": "demo-A",
+          "task": "echo",
+          "model": "synthetic-v1",
+          "inputDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "expectedOutputDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "sourceChain": 1,
+          "destinationChain": 137,
+          "assetId": "synthetic:USD-A",
+          "decimals": 6,
+          "minimumAtomic": "1000000",
+          "chargeAtomic": "1000000"
+        },
+        "events": [
+          {
+            "id": "provider-0",
+            "kind": "provider",
+            "observedAt": "2026-11-23T10:00:00Z",
+            "native": {
+              "status": "DONE",
+              "substatus": "COMPLETED",
+              "receiving": {
+                "amount": "1000000",
+                "chainId": 137,
+                "token": {
+                  "address": "synthetic:USD-A",
+                  "decimals": 6
+                }
+              },
+              "vendorExtra": {
+                "keep": [
+                  "native",
+                  1
+                ]
+              }
+            }
+          },
+          {
+            "id": "service-1",
+            "kind": "service",
+            "observedAt": "2026-11-23T10:00:01Z",
+            "native": {
+              "requestId": "demo-A",
+              "task": "echo",
+              "model": "synthetic-v1",
+              "inputDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "outputDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "chargeAtomic": "1000000",
+              "destinationChain": 137,
+              "assetId": "synthetic:USD-A",
+              "decimals": 6,
+              "state": "failed",
+              "verificationType": "synthetic-declaration"
+            }
+          },
+          {
+            "id": "freshness-stale",
+            "kind": "freshness",
+            "observedAt": "2026-11-23T10:00:02Z",
+            "native": {
+              "state": "stale"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "route": "completed",
+        "delivery": "unknown",
+        "service": "reportedFailed",
+        "onChainTruth": "notVerified",
+        "knowledge": {},
+        "refs": {
+          "delivery": [
+            "event-0",
+            "event-2"
+          ]
+        },
+        "gaps": {
+          "delivery": [
+            "gap-delivery"
+          ]
+        }
+      }
+    },
+    {
+      "name": "partial-missing-receipt",
+      "trace": {
+        "traceVersion": "1.0",
+        "profile": "lifi-status-observation-v1",
+        "intent": {
+          "requestId": "demo-A",
+          "task": "echo",
+          "model": "synthetic-v1",
+          "inputDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "expectedOutputDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "sourceChain": 1,
+          "destinationChain": 137,
+          "assetId": "synthetic:USD-A",
+          "decimals": 6,
+          "minimumAtomic": "1000000",
+          "chargeAtomic": "1000000"
+        },
+        "events": [
+          {
+            "id": "route-completed",
+            "kind": "provider",
+            "observedAt": "2026-11-23T10:00:00Z",
+            "native": {
+              "status": "DONE",
+              "substatus": "PARTIAL",
+              "vendorExtra": {
+                "keep": [
+                  "native",
+                  1
+                ]
+              }
+            }
+          },
+          {
+            "id": "service-failed",
+            "kind": "service",
+            "observedAt": "2026-11-23T10:00:01Z",
+            "native": {
+              "requestId": "demo-A",
+              "task": "echo",
+              "model": "synthetic-v1",
+              "inputDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "outputDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "chargeAtomic": "1000000",
+              "destinationChain": 137,
+              "assetId": "synthetic:USD-A",
+              "decimals": 6,
+              "state": "failed",
+              "verificationType": "synthetic-declaration"
+            }
+          },
+          {
+            "id": "receipt-timeout",
+            "kind": "timeout",
+            "observedAt": "2026-11-23T10:00:02Z",
+            "native": {
+              "reason": "No independent receipt observation in this synthetic trace"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "route": "partial",
+        "delivery": "unknown",
+        "service": "reportedFailed",
+        "onChainTruth": "notVerified",
+        "knowledge": {},
+        "refs": {
+          "route": [
+            "event-0"
+          ]
+        },
+        "gaps": {
+          "delivery": [
+            "gap-delivery"
+          ]
+        }
+      }
+    },
+    {
+      "name": "refunded-is-provider-report",
+      "trace": {
+        "traceVersion": "1.0",
+        "profile": "lifi-status-observation-v1",
+        "intent": {
+          "requestId": "demo-A",
+          "task": "echo",
+          "model": "synthetic-v1",
+          "inputDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "expectedOutputDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "sourceChain": 1,
+          "destinationChain": 137,
+          "assetId": "synthetic:USD-A",
+          "decimals": 6,
+          "minimumAtomic": "1000000",
+          "chargeAtomic": "1000000"
+        },
+        "events": [
+          {
+            "id": "route-completed",
+            "kind": "provider",
+            "observedAt": "2026-11-23T10:00:00Z",
+            "native": {
+              "status": "FAILED",
+              "substatus": "REFUNDED",
+              "vendorExtra": {
+                "keep": [
+                  "native",
+                  1
+                ]
+              }
+            }
+          },
+          {
+            "id": "service-failed",
+            "kind": "service",
+            "observedAt": "2026-11-23T10:00:01Z",
+            "native": {
+              "requestId": "demo-A",
+              "task": "echo",
+              "model": "synthetic-v1",
+              "inputDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "outputDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "chargeAtomic": "1000000",
+              "destinationChain": 137,
+              "assetId": "synthetic:USD-A",
+              "decimals": 6,
+              "state": "failed",
+              "verificationType": "synthetic-declaration"
+            }
+          },
+          {
+            "id": "receipt-timeout",
+            "kind": "timeout",
+            "observedAt": "2026-11-23T10:00:02Z",
+            "native": {
+              "reason": "No independent receipt observation in this synthetic trace"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "route": "refunded",
+        "delivery": "unknown",
+        "service": "reportedFailed",
+        "onChainTruth": "notVerified",
+        "knowledge": {},
+        "refs": {
+          "route": [
+            "event-0"
+          ]
+        },
+        "gaps": {
+          "delivery": [
+            "gap-delivery"
+          ]
+        }
+      }
+    },
+    {
+      "name": "pending-to-completed-not-conflict",
+      "trace": {
+        "traceVersion": "1.0",
+        "profile": "lifi-status-observation-v1",
+        "intent": {
+          "requestId": "demo-A",
+          "task": "echo",
+          "model": "synthetic-v1",
+          "inputDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "expectedOutputDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "sourceChain": 1,
+          "destinationChain": 137,
+          "assetId": "synthetic:USD-A",
+          "decimals": 6,
+          "minimumAtomic": "1000000",
+          "chargeAtomic": "1000000"
+        },
+        "events": [
+          {
+            "id": "route-completed",
+            "kind": "provider",
+            "observedAt": "2026-11-23T10:00:00Z",
+            "native": {
+              "status": "PENDING",
+              "substatus": "WAIT_DESTINATION_TRANSACTION",
+              "vendorExtra": {
+                "keep": [
+                  "native",
+                  1
+                ]
+              }
+            }
+          },
+          {
+            "id": "service-failed",
+            "kind": "service",
+            "observedAt": "2026-11-23T10:00:01Z",
+            "native": {
+              "requestId": "demo-A",
+              "task": "echo",
+              "model": "synthetic-v1",
+              "inputDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "outputDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "chargeAtomic": "1000000",
+              "destinationChain": 137,
+              "assetId": "synthetic:USD-A",
+              "decimals": 6,
+              "state": "failed",
+              "verificationType": "synthetic-declaration"
+            }
+          },
+          {
+            "id": "receipt-timeout",
+            "kind": "timeout",
+            "observedAt": "2026-11-23T10:00:02Z",
+            "native": {
+              "reason": "No independent receipt observation in this synthetic trace"
+            }
+          },
+          {
+            "id": "later-completed",
+            "kind": "provider",
+            "observedAt": "2026-11-23T10:00:03Z",
+            "native": {
+              "status": "DONE",
+              "substatus": "COMPLETED",
+              "vendorExtra": {
+                "keep": [
+                  "native",
+                  1
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "expected": {
+        "route": "completed",
+        "delivery": "unknown",
+        "service": "reportedFailed",
+        "onChainTruth": "notVerified",
+        "knowledge": {
+          "route": "reported"
+        },
+        "refs": {
+          "route": [
+            "event-3"
+          ]
+        },
+        "gaps": {
+          "delivery": [
+            "gap-delivery"
+          ]
+        }
+      }
+    },
+    {
+      "name": "conflicting-service-reports",
+      "trace": {
+        "traceVersion": "1.0",
+        "profile": "lifi-status-observation-v1",
+        "intent": {
+          "requestId": "demo-A",
+          "task": "echo",
+          "model": "synthetic-v1",
+          "inputDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "expectedOutputDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "sourceChain": 1,
+          "destinationChain": 137,
+          "assetId": "synthetic:USD-A",
+          "decimals": 6,
+          "minimumAtomic": "1000000",
+          "chargeAtomic": "1000000"
+        },
+        "events": [
+          {
+            "id": "route-completed",
+            "kind": "provider",
+            "observedAt": "2026-11-23T10:00:00Z",
+            "native": {
+              "status": "DONE",
+              "substatus": "COMPLETED",
+              "vendorExtra": {
+                "keep": [
+                  "native",
+                  1
+                ]
+              }
+            }
+          },
+          {
+            "id": "service-failed",
+            "kind": "service",
+            "observedAt": "2026-11-23T10:00:01Z",
+            "native": {
+              "requestId": "demo-A",
+              "task": "echo",
+              "model": "synthetic-v1",
+              "inputDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "outputDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "chargeAtomic": "1000000",
+              "destinationChain": 137,
+              "assetId": "synthetic:USD-A",
+              "decimals": 6,
+              "state": "failed",
+              "verificationType": "synthetic-declaration"
+            }
+          },
+          {
+            "id": "receipt-timeout",
+            "kind": "timeout",
+            "observedAt": "2026-11-23T10:00:02Z",
+            "native": {
+              "reason": "No independent receipt observation in this synthetic trace"
+            }
+          },
+          {
+            "id": "service-succeeded",
+            "kind": "service",
+            "observedAt": "2026-11-23T10:00:03Z",
+            "native": {
+              "requestId": "demo-A",
+              "task": "echo",
+              "model": "synthetic-v1",
+              "inputDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "outputDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "chargeAtomic": "1000000",
+              "destinationChain": 137,
+              "assetId": "synthetic:USD-A",
+              "decimals": 6,
+              "state": "succeeded",
+              "verificationType": "synthetic-declaration"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "route": "completed",
+        "delivery": "unknown",
+        "service": "unknown",
+        "onChainTruth": "notVerified",
+        "knowledge": {
+          "service": "conflicting"
+        },
+        "refs": {
+          "service": [
+            "event-1",
+            "event-3"
+          ]
+        },
+        "gaps": {
+          "delivery": [
+            "gap-delivery"
+          ]
+        }
+      }
+    },
+    {
+      "name": "different-receiving-amount-bands",
+      "trace": {
+        "traceVersion": "1.0",
+        "profile": "lifi-status-observation-v1",
+        "intent": {
+          "requestId": "demo-A",
+          "task": "echo",
+          "model": "synthetic-v1",
+          "inputDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "expectedOutputDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "sourceChain": 1,
+          "destinationChain": 137,
+          "assetId": "synthetic:USD-A",
+          "decimals": 6,
+          "minimumAtomic": "1000000",
+          "chargeAtomic": "1000000"
+        },
+        "events": [
+          {
+            "id": "provider-0",
+            "kind": "provider",
+            "observedAt": "2026-11-23T10:00:00Z",
+            "native": {
+              "status": "DONE",
+              "substatus": "COMPLETED",
+              "receiving": {
+                "amount": "1000000",
+                "chainId": 137,
+                "token": {
+                  "address": "synthetic:USD-A",
+                  "decimals": 6
+                }
+              },
+              "vendorExtra": {
+                "keep": [
+                  "native",
+                  1
+                ]
+              }
+            }
+          },
+          {
+            "id": "service-1",
+            "kind": "service",
+            "observedAt": "2026-11-23T10:00:01Z",
+            "native": {
+              "requestId": "demo-A",
+              "task": "echo",
+              "model": "synthetic-v1",
+              "inputDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "outputDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "chargeAtomic": "1000000",
+              "destinationChain": 137,
+              "assetId": "synthetic:USD-A",
+              "decimals": 6,
+              "state": "failed",
+              "verificationType": "synthetic-declaration"
+            }
+          },
+          {
+            "id": "lower-amount-report",
+            "kind": "provider",
+            "observedAt": "2026-11-23T10:00:03Z",
+            "native": {
+              "status": "DONE",
+              "substatus": "COMPLETED",
+              "receiving": {
+                "amount": "1",
+                "chainId": 137,
+                "token": {
+                  "address": "synthetic:USD-A",
+                  "decimals": 6
+                }
+              },
+              "vendorExtra": {
+                "keep": [
+                  "native",
+                  1
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "expected": {
+        "route": "completed",
+        "delivery": "unknown",
+        "service": "reportedFailed",
+        "onChainTruth": "notVerified",
+        "knowledge": {
+          "delivery": "conflicting"
+        },
+        "refs": {
+          "delivery": [
+            "event-0",
+            "event-2"
+          ]
+        },
+        "gaps": {}
+      }
+    }
+  ]
+}

@@ -4,6 +4,22 @@ import subprocess
 from . import evidence_profiles as e
 from .lab_flow import run as run_lab
 
+def timeline(trace,legacy_cli):
+    """Timeline1.0 over the unchanged trace1.0 input; no financial dispatch."""
+    e.require(isinstance(trace,dict),'SHAPE')
+    raw=json.dumps(trace).encode();e.require(len(raw)<=e.LIMIT,'INPUT_LIMIT')
+    p=subprocess.run(['dotnet',str(legacy_cli),'timeline-stdin'],input=raw,capture_output=True,timeout=30)
+    if p.returncode!=0:
+        if p.returncode!=2:raise OSError('Timeline authority outcome unknown')
+        try:
+            code=json.loads(p.stderr)['error']
+            if not isinstance(code,str):raise ValueError('Invalid authority error')
+        except (ValueError,KeyError,TypeError):raise OSError('Timeline authority outcome unknown') from None
+        raise e.EvidenceError('TIMELINE_'+str(code)[:64])
+    if len(p.stdout)>16*e.LIMIT:raise OSError('Timeline output limit')
+    try:return json.loads(p.stdout)
+    except ValueError:raise OSError('Timeline authority result unknown') from None
+
 def replay(trace,legacy_cli,*,cmp06_policy=None):
     e.require(isinstance(trace,dict),'SHAPE')
     if trace.get('kind')=='cmp06-service-trace':

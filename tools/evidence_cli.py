@@ -16,6 +16,7 @@ from adapters import evidence_profiles as e
 from adapters.lab_flow import run as lab_run
 from adapters.lab_budget import Budget, NativeLab, BudgetError
 from adapters.runner import replay as unified_replay
+from adapters.runner import timeline
 
 ENDPOINTS={'publicnode':'https://ethereum-rpc.publicnode.com','cloudflare':'https://cloudflare-eth.com'}
 
@@ -52,13 +53,15 @@ def main():
     p.add_argument('--cmp06-policy',help='Operator-owned pinned trust/full expected context, never read from the trace')
     sub=p.add_subparsers(dest='cmd',required=True)
     a=sub.add_parser('replay');a.add_argument('input');a.add_argument('--html')
+    a=sub.add_parser('timeline');a.add_argument('input');a.add_argument('--html')
     a=sub.add_parser('capture-rpc');a.add_argument('output');a.add_argument('--endpoints',default='publicnode,cloudflare')
     a=sub.add_parser('record');a.add_argument('store');a.add_argument('identity');a.add_argument('input');a.add_argument('--create',action='store_true')
     a=sub.add_parser('read');a.add_argument('store');a.add_argument('identity');a.add_argument('--html')
     a=sub.add_parser('migrate-v1');a.add_argument('input');a.add_argument('output')
     a=sub.add_parser('lab');a.add_argument('store');a.add_argument('input');a.add_argument('--html')
     a=p.parse_args()
-    if a.cmd=='capture-rpc':
+    if a.cmd=='timeline':result=timeline(read(a.input),a.journal_cli)
+    elif a.cmd=='capture-rpc':
         e.require(not Path(a.output).exists(),'OUTPUT_EXISTS');t=capture(a.endpoints);write_new(a.output,t);result=e.replay(t)
     elif a.cmd=='migrate-v1':
         t=read(a.input);legacy(e.migrate_v1(t),a.journal_cli);result=e.migrate_v1(t);write_new(a.output,result)
